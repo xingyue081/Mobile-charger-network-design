@@ -1,0 +1,87 @@
+{
+  "fixed_only": {
+    "case": "fixed-only",
+    "objective": 36666.23009132197,
+    "bound": 37030.23078615152,
+    "mip_gap": 0.009927409878870846,
+    "elapsed_seconds": 500.34794838004746,
+    "iterations": 32
+  },
+  "mixed": [
+    {
+      "case": "mixed_cm150",
+      "objective": 37042.31594028583,
+      "bound": 37398.57682497385,
+      "mip_gap": 0.009617673075904026,
+      "iterations": 86,
+      "fixed_chargers": 212,
+      "mobile_chargers": 23,
+      "hub_count": 1,
+      "open_hubs": [
+        3
+      ],
+      "hubs_at_cap": [],
+      "absolute_increase": 376.0858489638558,
+      "certified_increase": 12.085154134307231,
+      "parameters": {
+        "rho": 2.0,
+        "shortage_penalty": 0.0,
+        "fixed_unit_cost": 160.0,
+        "mobile_unit_cost": 150.0,
+        "gamma": 0.001,
+        "hub_open_cost": 180.0,
+        "mobile_fleet_ub": 50.0
+      }
+    },
+    {
+      "case": "mixed_cm160",
+      "objective": 36792.897942025564,
+      "bound": 37151.7133831801,
+      "mip_gap": 0.009752301700179124,
+      "iterations": 67,
+      "fixed_chargers": 215,
+      "mobile_chargers": 20,
+      "hub_count": 1,
+      "open_hubs": [
+        1
+      ],
+      "hubs_at_cap": [],
+      "absolute_increase": 126.66785070359037,
+      "certified_increase": -237.33284412595822,
+      "parameters": {
+        "rho": 2.0,
+        "shortage_penalty": 0.0,
+        "fixed_unit_cost": 160.0,
+        "mobile_unit_cost": 160.0,
+        "gamma": 0.001,
+        "hub_open_cost": 180.0,
+        "mobile_fleet_ub": 50.0
+      }
+    },
+    {
+      "case": "mixed_cm140",
+      "objective": 37310.25432897532,
+      "bound": 37674.03794089919,
+      "mip_gap": 0.009750231363106725,
+      "iterations": 57,
+      "fixed_chargers": 199,
+      "mobile_chargers": 36,
+      "hub_count": 1,
+      "open_hubs": [
+        3
+      ],
+      "hubs_at_cap": [],
+      "absolute_increase": 644.0242376533497,
+      "certified_increase": 280.0235428238011,
+      "parameters": {
+        "rho": 2.0,
+        "shortage_penalty": 0.0,
+        "fixed_unit_cost": 160.0,
+        "mobile_unit_cost": 140.0,
+        "gamma": 0.001,
+        "hub_open_cost": 180.0,
+        "mobile_fleet_ub": 50.0
+      }
+    }
+  ]
+}

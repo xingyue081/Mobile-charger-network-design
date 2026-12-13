@@ -1,0 +1,71 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 19:03:05 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_C_gurobi/round_045.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999971712280e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 6133 rows, 831 columns and 279644 nonzeros (Max)
+Model fingerprint: 0x8c3ee4db
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 4e+03]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R5923 by 212.431191887
+
+Found heuristic solution: objective -0.0000000
+Presolve added 0 rows and 52 columns
+Presolve removed 68 rows and 0 columns
+Presolve time: 0.26s
+Presolved: 6065 rows, 883 columns, 155303 nonzeros
+Variable types: 123 continuous, 760 integer (144 binary)
+
+Root relaxation: objective 1.889532e+04, 3130 iterations, 0.36 seconds (0.96 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 18895.3218    0   53   -0.00000 18895.3218      -     -    0s
+Another try with MIP start
+H    0     0                    18520.609738 18895.3218  2.02%     -    0s
+H    0     0                    18688.770842 18895.3218  1.11%     -    0s
+     0     0 18882.7849    0   53 18688.7708 18882.7849  1.04%     -    1s
+     0     0 18882.7849    0   53 18688.7708 18882.7849  1.04%     -    1s
+     0     0 18882.7849    0   53 18688.7708 18882.7849  1.04%     -    1s
+     0     0 18882.2675    0   53 18688.7708 18882.2675  1.04%     -    1s
+     0     0 18881.9996    0   53 18688.7708 18881.9996  1.03%     -    1s
+     0     0 18881.8641    0   53 18688.7708 18881.8641  1.03%     -    1s
+     0     0 18881.8592    0   53 18688.7708 18881.8592  1.03%     -    1s
+     0     0 18881.3620    0   53 18688.7708 18881.3620  1.03%     -    1s
+     0     0 18881.3437    0   53 18688.7708 18881.3437  1.03%     -    1s
+     0     0 18881.3423    0   53 18688.7708 18881.3423  1.03%     -    1s
+     0     0 18880.6956    0   53 18688.7708 18880.6956  1.03%     -    1s
+     0     0 18880.4937    0   53 18688.7708 18880.4937  1.03%     -    1s
+H    0     0                    18746.979938 18880.4937  0.71%     -    1s
+
+Cutting planes:
+  Gomory: 1
+  MIR: 96
+
+Explored 1 nodes (4901 simplex iterations) in 1.89 seconds (3.12 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 5: 18747 18688.8 18520.6 ... -1936.96
+
+Optimal solution found (tolerance 1.00e-02)
+Warning: max constraint violation (1.4994e-06) exceeds tolerance
+Best objective 1.874697993789e+04, best bound 1.887899840163e+04, gap 0.7042%

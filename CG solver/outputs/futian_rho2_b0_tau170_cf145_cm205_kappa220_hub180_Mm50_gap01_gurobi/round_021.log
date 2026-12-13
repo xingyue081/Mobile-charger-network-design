@@ -1,0 +1,82 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 15:20:35 2026
+
+Set parameter LogFile to value "/home/tangry/Robust mobile charger/CG solver/outputs/futian_rho2_b0_tau170_cf145_cm205_kappa220_hub180_Mm50_gap01_gurobi/round_021.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999986834338e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 3359 rows, 831 columns and 152290 nonzeros (Max)
+Model fingerprint: 0x15eeaa07
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e-12, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R3131 by 12726.150631884
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 24228.114754
+Found heuristic solution: objective 24228.114754
+Presolve added 0 rows and 42 columns
+Presolve removed 78 rows and 0 columns
+Presolve time: 0.12s
+Presolved: 3281 rows, 873 columns, 61495 nonzeros
+Variable types: 123 continuous, 750 integer (144 binary)
+
+Root relaxation: objective 4.032851e+04, 1651 iterations, 0.11 seconds (0.25 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 40328.5094    0  123 24228.1148 40328.5094  66.5%     -    0s
+Another try with MIP start
+H    0     0                    28640.161346 40328.5094  40.8%     -    0s
+H    0     0                    30456.504009 40328.5094  32.4%     -    0s
+H    0     0                    38737.556328 40328.5094  4.11%     -    0s
+H    0     0                    39531.944964 40328.5094  2.01%     -    0s
+     0     0 40327.1424    0  129 39531.9450 40327.1424  2.01%     -    0s
+     0     0 40327.1136    0  129 39531.9450 40327.1136  2.01%     -    0s
+     0     0 40327.0892    0  129 39531.9450 40327.0892  2.01%     -    0s
+     0     0 40327.0884    0  129 39531.9450 40327.0884  2.01%     -    0s
+     0     0 40326.6313    0  129 39531.9450 40326.6313  2.01%     -    0s
+H    0     0                    39574.436267 40326.6313  1.90%     -    0s
+     0     0 40325.7260    0  126 39574.4363 40325.7260  1.90%     -    0s
+     0     0 40325.4983    0  126 39574.4363 40325.4983  1.90%     -    0s
+H    0     0                    39764.320722 40325.4983  1.41%     -    0s
+     0     0 40324.2236    0  126 39764.3207 40324.2236  1.41%     -    0s
+     0     0 40324.1441    0  129 39764.3207 40324.1441  1.41%     -    0s
+H    0     0                    39857.208815 40323.3794  1.17%     -    0s
+H    0     0                    39857.412175 40323.3794  1.17%     -    0s
+H    0     0                    39868.456444 40323.3794  1.14%     -    0s
+     0     0 40323.3794    0  129 39868.4564 40323.3794  1.14%     -    0s
+     0     0 40323.1744    0  129 39868.4564 40323.1744  1.14%     -    0s
+     0     0 40323.1744    0  129 39868.4564 40323.1744  1.14%     -    0s
+     0     0 40323.1744    0  129 39868.4564 40323.1744  1.14%     -    1s
+H    0     0                    39883.233974 40323.1744  1.10%     -    1s
+H    0     0                    39899.096168 40323.1744  1.06%     -    1s
+H    0     0                    39910.997807 40323.1744  1.03%     -    1s
+H    0     0                    39945.790316 40323.1744  0.94%     -    1s
+
+Cutting planes:
+  MIR: 48
+
+Explored 1 nodes (1793 simplex iterations) in 1.83 seconds (2.32 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 10: 39945.8 39911 39883.2 ... 30456.5
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 3.994579031560e+04, best bound 4.032317441037e+04, gap 0.9447%

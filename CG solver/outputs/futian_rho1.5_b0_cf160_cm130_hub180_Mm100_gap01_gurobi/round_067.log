@@ -1,0 +1,95 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 17:19:39 2026
+
+Set parameter LogFile to value "outputs/futian_rho1.5_b0_cf160_cm130_hub180_Mm100_gap01_gurobi/round_067.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999909822424e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 8119 rows, 831 columns and 358158 nonzeros (Max)
+Model fingerprint: 0x8d286f33
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R7897 by 663.618691887
+
+Found heuristic solution: objective -0.0000000
+Presolve added 59 rows and 59 columns
+Presolve time: 0.40s
+Presolved: 8178 rows, 890 columns, 266474 nonzeros
+Variable types: 123 continuous, 767 integer (144 binary)
+
+Root relaxation: objective 1.994417e+04, 3446 iterations, 0.65 seconds (1.94 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    19362.790752 19944.1737  3.00%     -    1s
+     0     0 19944.1737    0  306 19362.7908 19944.1737  3.00%     -    1s
+     0     0 19940.2735    0  315 19362.7908 19940.2735  2.98%     -    2s
+     0     0 19938.8358    0  317 19362.7908 19938.8358  2.98%     -    2s
+     0     0 19938.7693    0  317 19362.7908 19938.7693  2.97%     -    2s
+     0     0 19938.7670    0  318 19362.7908 19938.7670  2.97%     -    2s
+     0     0 19938.0604    0  315 19362.7908 19938.0604  2.97%     -    2s
+     0     0 19937.7411    0  317 19362.7908 19937.7411  2.97%     -    2s
+     0     0 19937.7411    0  318 19362.7908 19937.7411  2.97%     -    2s
+     0     0 19937.7411    0  319 19362.7908 19937.7411  2.97%     -    2s
+     0     0 19919.6691    0  317 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  312 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    3s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  317 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  315 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    4s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    5s
+     0     0 19919.6691    0  314 19362.7908 19919.6691  2.88%     -    5s
+     0     0 19919.6691    0  313 19362.7908 19919.6691  2.88%     -    5s
+H    0     0                    19385.777843 19919.6691  2.75%     -    7s
+H    0     0                    19387.683836 19919.6691  2.74%     -    7s
+H    0     0                    19525.266508 19919.6691  2.02%     -    7s
+H    0     0                    19534.366569 19919.6691  1.97%     -    7s
+H    0     0                    19535.915244 19919.6691  1.96%     -    8s
+H    0     0                    19536.115244 19919.6691  1.96%     -    8s
+H    0     0                    19538.027292 19919.6691  1.95%     -    8s
+H    0     2                    19538.301153 19919.6691  1.95%     -    8s
+     0     2 19919.6691    0  313 19538.3012 19919.6691  1.95%     -    8s
+     3     8 19776.8717    2  273 19538.3012 19909.2550  1.90%  1552   10s
+H    9    16                    19545.201305 19883.1873  1.73%   954   11s
+H   11    16                    19548.607146 19883.1873  1.71%   916   11s
+   237   257 19578.5629   18  230 19548.6071 19859.0711  1.59%   172   15s
+H 1001   991                    19550.621498 19822.8164  1.39%  80.7   18s
+* 1455   629             159    19666.617507 19822.8164  0.79%  62.7   18s
+
+Cutting planes:
+  Gomory: 5
+  MIR: 180
+
+Explored 1578 nodes (98155 simplex iterations) in 18.90 seconds (54.03 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 10: 19666.6 19550.6 19548.6 ... 19525.3
+
+Optimal solution found (tolerance 1.00e-02)
+Warning: max constraint violation (3.5434e-06) exceeds tolerance
+Best objective 1.966661750711e+04, best bound 1.982281635657e+04, gap 0.7942%

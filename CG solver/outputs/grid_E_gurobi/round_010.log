@@ -1,0 +1,54 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 19:31:41 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_E_gurobi/round_010.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999994252075e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 2039 rows, 831 columns and 83348 nonzeros (Max)
+Model fingerprint: 0xe561a18c
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e-12, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R1811 by 47427.890479653
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 9658.5861772
+Found heuristic solution: objective 9658.5861772
+Presolve removed 139 rows and 38 columns
+Presolve time: 0.05s
+Presolved: 1900 rows, 793 columns, 10585 nonzeros
+Variable types: 123 continuous, 670 integer (144 binary)
+
+Root relaxation: objective 2.253086e+04, 714 iterations, 0.01 seconds (0.02 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 22530.8589    0   19 9658.58618 22530.8589   133%     -    0s
+H    0     0                    21709.577570 22530.8589  3.78%     -    0s
+H    0     0                    22523.833590 22530.8589  0.03%     -    0s
+
+Explored 1 nodes (716 simplex iterations) in 0.08 seconds (0.12 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 22523.8 21709.6 9658.59 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.252383358980e+04, best bound 2.253085889710e+04, gap 0.0312%

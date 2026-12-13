@@ -1,0 +1,35 @@
+{
+  "zones": 10,
+  "seed": 1,
+  "hubs": 3,
+  "samples_per_type": 40,
+  "pattern_count": 1024,
+  "full_pattern": {
+    "method": "full_pattern",
+    "status_name": "OPTIMAL",
+    "objective": 6242.280210193417,
+    "bound": 6242.280210193417,
+    "mip_gap": 0.0,
+    "solve_seconds": 127.63243419598439,
+    "solver_runtime": 102.844547,
+    "cuts": 122880,
+    "fixed_chargers": 47,
+    "mobile_chargers": 0,
+    "h_seconds": 4032.574438187992,
+    "elapsed_seconds": 4160.206872383977
+  },
+  "cutting_plane": {
+    "method": "cutting_plane",
+    "status_name": "OPTIMAL",
+    "stop_reason": "原问题相对间隙已达到要求",
+    "objective": 6242.280209780631,
+    "bound": 6242.280209823907,
+    "mip_gap": 6.932800986193167e-12,
+    "elapsed_seconds": 110.18895766499918,
+    "iterations": 20,
+    "unique_patterns": 376,
+    "fixed_chargers": 47,
+    "mobile_chargers": 0
+  },
+  "relative_objective_gap": 6.61274373996704e-11
+}

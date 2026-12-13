@@ -1,0 +1,108 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 15:27:01 2026
+
+Set parameter LogFile to value "/home/tangry/Robust mobile charger/CG solver/outputs/futian_rho2_b0_tau170_cf145_cm205_kappa220_hub180_Mm50_gap01_gurobi/round_052.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  999999999483.007
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 6902 rows, 831 columns and 276280 nonzeros (Max)
+Model fingerprint: 0x5d1cac9e
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e-12, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R6682 by 292.370794591
+
+Found heuristic solution: objective -0.0000000
+Presolve added 42 rows and 42 columns
+Presolve time: 0.37s
+Presolved: 6944 rows, 873 columns, 182431 nonzeros
+Variable types: 123 continuous, 750 integer (144 binary)
+
+Root relaxation: objective 3.717375e+04, 3487 iterations, 0.60 seconds (1.58 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    36352.123919 37173.7456  2.26%     -    1s
+     0     0 37173.7456    0  230 36352.1239 37173.7456  2.26%     -    1s
+     0     0 37166.1991    0  234 36352.1239 37166.1991  2.24%     -    1s
+H    0     0                    36424.230710 37166.1629  2.04%     -    1s
+     0     0 37164.9938    0  234 36424.2307 37164.9938  2.03%     -    1s
+     0     0 37164.8694    0  232 36424.2307 37164.8694  2.03%     -    1s
+     0     0 37164.8445    0  234 36424.2307 37164.8445  2.03%     -    1s
+     0     0 37164.8437    0  233 36424.2307 37164.8437  2.03%     -    1s
+     0     0 37164.2738    0  233 36424.2307 37164.2738  2.03%     -    2s
+H    0     0                    36425.516864 37164.2316  2.03%     -    2s
+     0     0 37164.1878    0  235 36425.5169 37164.1878  2.03%     -    2s
+     0     0 37164.1711    0  240 36425.5169 37164.1711  2.03%     -    2s
+     0     0 37164.1688    0  240 36425.5169 37164.1688  2.03%     -    2s
+H    0     0                    36452.542593 37164.1688  1.95%     -    2s
+H    0     0                    36482.642118 37161.1729  1.86%     -    2s
+     0     0 37161.1729    0  237 36482.6421 37161.1729  1.86%     -    2s
+     0     0 37160.5552    0  236 36482.6421 37160.5552  1.86%     -    2s
+     0     0 37160.3250    0  240 36482.6421 37160.3250  1.86%     -    2s
+     0     0 37160.2500    0  237 36482.6421 37160.2500  1.86%     -    2s
+     0     0 37160.2165    0  237 36482.6421 37160.2165  1.86%     -    2s
+     0     0 37160.2108    0  240 36482.6421 37160.2108  1.86%     -    2s
+     0     0 37160.2059    0  240 36482.6421 37160.2059  1.86%     -    2s
+     0     0 37158.4688    0  228 36482.6421 37158.4688  1.85%     -    2s
+H    0     0                    36655.119613 37158.4276  1.37%     -    3s
+     0     0 37158.3508    0  234 36655.1196 37158.3508  1.37%     -    3s
+     0     0 37158.3152    0  239 36655.1196 37158.3152  1.37%     -    3s
+     0     0 37158.3112    0  240 36655.1196 37158.3112  1.37%     -    3s
+     0     0 37158.1498    0  234 36655.1196 37158.1498  1.37%     -    3s
+H    0     0                    36661.905139 37158.1325  1.35%     -    3s
+     0     0 37158.1325    0  234 36661.9051 37158.1325  1.35%     -    3s
+     0     0 37158.1325    0  233 36661.9051 37158.1325  1.35%     -    3s
+     0     0 37158.1151    0  237 36661.9051 37158.1151  1.35%     -    3s
+     0     0 37158.1151    0  239 36661.9051 37158.1151  1.35%     -    3s
+     0     0 37158.0942    0  239 36661.9051 37158.0942  1.35%     -    4s
+     0     0 37158.0823    0  237 36661.9051 37158.0823  1.35%     -    4s
+     0     0 37158.0821    0  240 36661.9051 37158.0821  1.35%     -    4s
+H    0     0                    36666.560532 37158.0714  1.34%     -    4s
+     0     0 37158.0714    0  240 36666.5605 37158.0714  1.34%     -    4s
+     0     0 37158.0714    0  240 36666.5605 37158.0714  1.34%     -    4s
+     0     0 37158.0714    0  240 36666.5605 37158.0714  1.34%     -    4s
+     0     0 37158.0714    0  240 36666.5605 37158.0714  1.34%     -    4s
+     0     0 37158.0714    0  237 36666.5605 37158.0714  1.34%     -    4s
+H    0     0                    36681.295239 37158.0697  1.30%     -    6s
+H    0     0                    36690.070741 37158.0697  1.28%     -    7s
+H    0     0                    36712.457791 37158.0697  1.21%     -    7s
+H    0     0                    36713.890414 37158.0697  1.21%     -    7s
+H    0     0                    36724.070506 37158.0697  1.18%     -    7s
+H    0     0                    36724.260303 37158.0697  1.18%     -    7s
+H    0     0                    36724.965309 37158.0697  1.18%     -    7s
+     0     2 37158.0697    0  237 36724.9653 37158.0697  1.18%     -    7s
+    31    41 37139.1068    6  230 36724.9653 37151.1320  1.16%   151   10s
+H   56    60                    36725.398661 37151.1320  1.16%   126   12s
+   126   137 37045.0068   14  194 36725.3987 37151.1320  1.16%   242   15s
+H  161   170                    36736.970919 37151.1320  1.13%   251   17s
+H  177   193                    36829.101842 37151.1320  0.87%   246   17s
+
+Cutting planes:
+  Gomory: 6
+  MIR: 199
+
+Explored 198 nodes (51206 simplex iterations) in 17.48 seconds (29.86 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 10: 36829.1 36737 36725.4 ... 36681.3
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 3.682910184174e+04, best bound 3.715113204759e+04, gap 0.8744%

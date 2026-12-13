@@ -1,0 +1,51 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 10:59:55 2026
+
+Set parameter LogFile to value "outputs/futian_rho2_b0_cf160_cm140_hub180_g0001_Mm50_gap1e-4_gurobi/round_016.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  3505.28650176595
+InfUnbdInfo  1
+
+Optimize a model with 2759 rows, 831 columns and 128326 nonzeros (Max)
+Model fingerprint: 0xc32233e1
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [8e-13, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R2531 by 82584.830301601
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 19598.114754
+Found heuristic solution: objective 19598.114754
+Presolve removed 124 rows and 38 columns
+Presolve time: 0.09s
+Presolved: 2635 rows, 793 columns, 28935 nonzeros
+Found heuristic solution: objective 42196.185930
+Variable types: 123 continuous, 670 integer (144 binary)
+
+Root relaxation: interrupted, 438 iterations, 0.01 seconds (0.01 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0          -    0      42196.1859 42196.4844  0.00%     -    0s
+
+Explored 1 nodes (438 simplex iterations) in 0.13 seconds (0.18 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 3: 42196.2 19598.1 -0 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 4.219618592994e+04, best bound 4.219648444633e+04, gap 0.0007%

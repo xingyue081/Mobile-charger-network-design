@@ -1,0 +1,55 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 15:20:07 2026
+
+Set parameter LogFile to value "/home/tangry/Robust mobile charger/CG solver/outputs/futian_rho2_b0_tau170_cf145_cm205_kappa220_hub180_Mm50_gap01_gurobi/round_016.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999989707751e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 2759 rows, 831 columns and 124794 nonzeros (Max)
+Model fingerprint: 0x9e54ff56
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e-12, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R2531 by 50819.055069746
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 26548.114754
+Found heuristic solution: objective 26548.114754
+Presolve added 0 rows and 20 columns
+Presolve removed 95 rows and 0 columns
+Presolve time: 0.11s
+Presolved: 2664 rows, 851 columns, 31666 nonzeros
+Variable types: 123 continuous, 728 integer (144 binary)
+
+Root relaxation: objective 4.171557e+04, 644 iterations, 0.02 seconds (0.03 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 41715.5744    0   34 26548.1148 41715.5744  57.1%     -    0s
+Another try with MIP start
+H    0     0                    40991.495617 41715.5744  1.77%     -    0s
+H    0     0                    41700.200625 41715.5744  0.04%     -    0s
+
+Explored 1 nodes (712 simplex iterations) in 0.19 seconds (0.23 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 41700.2 40991.5 26548.1 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 4.170020062542e+04, best bound 4.171557444878e+04, gap 0.0369%

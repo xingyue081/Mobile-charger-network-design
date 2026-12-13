@@ -1,0 +1,56 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 15:04:22 2026
+
+Set parameter LogFile to value "outputs/futian_rho2_b0_tau100_cf85_cm186_kappa200_hub180_Mm50_gap01_gurobi/round_016.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  999999999909.405
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 2759 rows, 831 columns and 114716 nonzeros (Max)
+Model fingerprint: 0xae061e65
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e+00, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R2531 by 23970.750786853
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 16758.114754
+Found heuristic solution: objective 16758.114754
+Presolve added 0 rows and 41 columns
+Presolve removed 79 rows and 0 columns
+Presolve time: 0.10s
+Presolved: 2680 rows, 872 columns, 41129 nonzeros
+Variable types: 123 continuous, 749 integer (144 binary)
+
+Root relaxation: objective 4.105782e+04, 1175 iterations, 0.06 seconds (0.11 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    19883.701103 41057.8177   106%     -    0s
+     0     0 41057.8177    0   38 19883.7011 41057.8177   106%     -    0s
+H    0     0                    20814.204901 41057.8177  97.3%     -    0s
+H    0     0                    41010.050039 41057.8177  0.12%     -    0s
+
+Explored 1 nodes (1189 simplex iterations) in 0.19 seconds (0.28 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 5: 41010.1 20814.2 19883.7 ... -0
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 4.101005003906e+04, best bound 4.105781765250e+04, gap 0.1165%

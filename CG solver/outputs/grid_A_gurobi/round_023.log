@@ -1,0 +1,54 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 18:45:52 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_A_gurobi/round_023.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999986914062e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 3599 rows, 831 columns and 173050 nonzeros (Max)
+Model fingerprint: 0xaeeabd3c
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R3371 by 11173.077979819
+
+Found heuristic solution: objective -0.0000000
+Presolve added 0 rows and 52 columns
+Presolve removed 68 rows and 0 columns
+Presolve time: 0.11s
+Presolved: 3531 rows, 883 columns, 50846 nonzeros
+Variable types: 123 continuous, 760 integer (144 binary)
+
+Root relaxation: objective 2.122371e+04, 2534 iterations, 0.17 seconds (0.39 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    11029.885830 21223.7093  92.4%     -    0s
+     0     0 21223.7093    0   43 11029.8858 21223.7093  92.4%     -    0s
+H    0     0                    12677.848245 21223.7093  67.4%     -    0s
+H    0     0                    21115.105195 21223.7093  0.51%     -    0s
+
+Explored 1 nodes (2555 simplex iterations) in 0.32 seconds (0.62 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 21115.1 12677.8 11029.9 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.111510519505e+04, best bound 2.122370931606e+04, gap 0.5143%

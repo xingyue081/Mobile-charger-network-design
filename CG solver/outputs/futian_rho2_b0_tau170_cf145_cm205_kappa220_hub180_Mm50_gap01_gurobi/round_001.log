@@ -1,0 +1,49 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 15:18:24 2026
+
+Set parameter LogFile to value "/home/tangry/Robust mobile charger/CG solver/outputs/futian_rho2_b0_tau170_cf145_cm205_kappa220_hub180_Mm50_gap01_gurobi/round_001.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  999999999999.969
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 959 rows, 831 columns and 11528 nonzeros (Max)
+Model fingerprint: 0x9a63b632
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e+00, 1e+05]
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 39018.114754
+Found heuristic solution: objective 39018.114754
+Presolve removed 342 rows and 136 columns
+Presolve time: 0.01s
+Presolved: 617 rows, 695 columns, 2669 nonzeros
+Variable types: 126 continuous, 569 integer (144 binary)
+
+Root relaxation: objective 4.171557e+04, 49 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 41715.5744    0    1 39018.1148 41715.5744  6.91%     -    0s
+H    0     0                    41715.432362 41715.5744  0.00%     -    0s
+
+Explored 1 nodes (49 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 3: 41715.4 39018.1 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 4.171543236180e+04, best bound 4.171557444878e+04, gap 0.0003%

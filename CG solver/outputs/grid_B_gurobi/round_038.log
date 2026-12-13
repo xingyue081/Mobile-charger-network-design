@@ -1,0 +1,54 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 18:55:25 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_B_gurobi/round_038.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999976138147e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 5391 rows, 831 columns and 247236 nonzeros (Max)
+Model fingerprint: 0x43e42f0d
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R5163 by 858.784404057
+
+Found heuristic solution: objective -0.0000000
+Presolve added 0 rows and 52 columns
+Presolve removed 68 rows and 0 columns
+Presolve time: 0.20s
+Presolved: 5323 rows, 883 columns, 123637 nonzeros
+Variable types: 123 continuous, 760 integer (144 binary)
+
+Root relaxation: objective 1.891545e+04, 3870 iterations, 0.59 seconds (1.61 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    18251.039988 18915.4468  3.64%     -    0s
+     0     0 18915.4468    0   52 18251.0400 18915.4468  3.64%     -    0s
+H    0     0                    18568.873555 18915.4468  1.87%     -    0s
+H    0     0                    18747.552493 18915.4468  0.90%     -    0s
+
+Explored 1 nodes (3870 simplex iterations) in 0.93 seconds (2.05 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 18747.6 18568.9 18251 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 1.874755249282e+04, best bound 1.891544683677e+04, gap 0.8956%

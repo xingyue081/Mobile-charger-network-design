@@ -1,0 +1,66 @@
+
+Gurobi 13.0.3 (linux64) logging started Sun Dec  6 10:12:38 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/futian_rho2_b0_cf160_cm150_hub180_g0001_Mm50_gap01_gurobi/round_027.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999981553748e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 4075 rows, 831 columns and 183320 nonzeros (Max)
+Model fingerprint: 0x7dd66d08
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 4e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [8e-13, 1e+05]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R3847 by 8966.224767547
+
+Found heuristic solution: objective -0.0000000
+Presolve added 0 rows and 46 columns
+Presolve removed 74 rows and 0 columns
+Presolve time: 0.17s
+Presolved: 4001 rows, 877 columns, 82649 nonzeros
+Variable types: 123 continuous, 754 integer (144 binary)
+
+Root relaxation: objective 3.926571e+04, 2443 iterations, 0.26 seconds (0.62 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    32020.973642 39265.7129  22.6%     -    0s
+     0     0 39265.7129    0  163 32020.9736 39265.7129  22.6%     -    0s
+H    0     0                    33863.676960 39265.7129  16.0%     -    0s
+H    0     0                    35485.650492 39265.7129  10.7%     -    0s
+H    0     0                    36787.396278 39265.7129  6.74%     -    0s
+     0     0 39248.5157    0  158 36787.3963 39248.5157  6.69%     -    0s
+H    0     0                    37002.306598 39248.5157  6.07%     -    0s
+H    0     0                    37932.306598 39248.5157  3.47%     -    0s
+     0     0 39248.5157    0  158 37932.3066 39248.5157  3.47%     -    0s
+H    0     0                    38886.183728 39248.5157  0.93%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  MIR: 59
+
+Cleanup yields a better solution
+
+Explored 1 nodes (2558 simplex iterations) in 0.92 seconds (1.32 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 9: 38910.9 38886.2 37932.3 ... -0
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 3.891093067253e+04, best bound 3.924851572881e+04, gap 0.8676%

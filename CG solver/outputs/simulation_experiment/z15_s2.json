@@ -1,0 +1,38 @@
+{
+  "zones": 15,
+  "seed": 2,
+  "hubs": 3,
+  "samples_per_type": 40,
+  "pattern_count": 32768,
+  "full_pattern": {
+    "method": "full_pattern",
+    "status_name": "MODEL_NOT_BUILT",
+    "stop_reason": "一小时内支撑函数没有算完",
+    "objective": null,
+    "bound": null,
+    "mip_gap": null,
+    "solve_seconds": null,
+    "solver_runtime": null,
+    "cuts": null,
+    "fixed_chargers": null,
+    "mobile_chargers": null,
+    "h_seconds": 3600.0189479060064,
+    "elapsed_seconds": 3600.0189479060064,
+    "h_done": 86776,
+    "h_total": 3932160
+  },
+  "cutting_plane": {
+    "method": "cutting_plane",
+    "status_name": "OPTIMAL",
+    "stop_reason": "原问题相对间隙已达到要求",
+    "objective": 9105.34342038307,
+    "bound": 9106.217709636694,
+    "mip_gap": 9.601936063911317e-05,
+    "elapsed_seconds": 239.50132707800367,
+    "iterations": 30,
+    "unique_patterns": 1030,
+    "fixed_chargers": 70,
+    "mobile_chargers": 0
+  },
+  "relative_objective_gap": null
+}

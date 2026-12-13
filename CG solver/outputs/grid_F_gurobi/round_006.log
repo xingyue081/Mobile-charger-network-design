@@ -1,0 +1,55 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 20:20:41 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_F_gurobi/round_006.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  999999999965.81
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 1559 rows, 831 columns and 52070 nonzeros (Max)
+Model fingerprint: 0x0e49913d
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e+00, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R1331 by 57024.903095943
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 18618.586177
+Found heuristic solution: objective 18618.586177
+Presolve removed 203 rows and 110 columns
+Presolve time: 0.02s
+Presolved: 1356 rows, 721 columns, 10726 nonzeros
+Variable types: 123 continuous, 598 integer (144 binary)
+
+Root relaxation: objective 2.253086e+04, 651 iterations, 0.01 seconds (0.02 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 22530.8589    0    1 18618.5862 22530.8589  21.0%     -    0s
+H    0     0                    22493.846919 22530.8589  0.16%     -    0s
+
+Cleanup yields a better solution
+
+Explored 1 nodes (651 simplex iterations) in 0.04 seconds (0.06 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 22530.5 22493.8 18618.6 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.253050908877e+04, best bound 2.253085889710e+04, gap 0.0016%

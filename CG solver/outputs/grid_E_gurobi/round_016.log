@@ -1,0 +1,52 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 19:32:20 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_E_gurobi/round_016.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  999999999903.884
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 2759 rows, 831 columns and 131768 nonzeros (Max)
+Model fingerprint: 0xbfaea0e1
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R2531 by 58803.493691879
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 7578.5861772
+Found heuristic solution: objective 7578.5861772
+Presolve removed 133 rows and 47 columns
+Presolve time: 0.07s
+Presolved: 2626 rows, 784 columns, 22621 nonzeros
+Found heuristic solution: objective 22530.509089
+Variable types: 123 continuous, 661 integer (144 binary)
+
+Root relaxation: interrupted, 677 iterations, 0.01 seconds (0.03 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0          -    0      22530.5091 22530.8589  0.00%     -    0s
+
+Explored 1 nodes (677 simplex iterations) in 0.11 seconds (0.19 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 3: 22530.5 7578.59 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.253050908877e+04, best bound 2.253085889710e+04, gap 0.0016%

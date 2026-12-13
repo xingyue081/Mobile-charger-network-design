@@ -1,0 +1,54 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 18:51:58 2026
+
+Set parameter LogFile to value "/home/tangry/Mobile-charger-network-design/charge_centrally_solver11.16_ampl/outputs/grid_B_gurobi/round_003.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999996844666e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 1199 rows, 831 columns and 27608 nonzeros (Max)
+Model fingerprint: 0xed198202
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [1e+00, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R971 by 58871.306191874
+
+Found heuristic solution: objective -0.0000000
+Found heuristic solution: objective 19258.586177
+Found heuristic solution: objective 19258.586177
+Presolve removed 96 rows and 130 columns
+Presolve time: 0.01s
+Presolved: 1103 rows, 701 columns, 4475 nonzeros
+Found heuristic solution: objective 21478.862520
+Variable types: 123 continuous, 578 integer (144 binary)
+
+Root relaxation: objective 2.253086e+04, 346 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 22530.8589    0    1 21478.8625 22530.8589  4.90%     -    0s
+Another try with MIP start
+H    0     0                    22530.509089 22530.8589  0.00%     -    0s
+
+Explored 1 nodes (346 simplex iterations) in 0.02 seconds (0.03 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 4: 22530.5 21478.9 19258.6 -0 
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 2.253050908877e+04, best bound 2.253085889710e+04, gap 0.0016%

@@ -1,0 +1,82 @@
+
+Gurobi 13.0.3 (linux64) logging started Fri Nov 20 15:56:32 2026
+
+Set parameter LogFile to value "outputs/futian_rho1.5_b0_cf160_cm130_hub180_gap01_gurobi/round_035.log"
+Set parameter OutputFlag to value 1
+Set parameter InfUnbdInfo to value 1
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (linux64 - "Ubuntu 22.04.5 LTS")
+
+CPU model: AMD Ryzen 7 5700G with Radeon Graphics, instruction set [SSE2|AVX|AVX2]
+Thread count: 8 physical cores, 16 logical processors, using up to 16 threads
+
+Non-default parameters:
+TimeLimit  9.9999999971217932e+11
+MIPGap  0.01
+InfUnbdInfo  1
+
+Optimize a model with 5034 rows, 831 columns and 232240 nonzeros (Max)
+Model fingerprint: 0xa8210f40
+Model has 163 linear objective coefficients
+Variable types: 228 continuous, 603 integer (0 binary)
+Coefficient statistics:
+  Matrix range     [5e-01, 3e+02]
+  Objective range  [8e-03, 2e+02]
+  Bounds range     [1e+00, 4e+02]
+  RHS range        [6e-13, 7e+04]
+
+User MIP start did not produce a new incumbent solution
+User MIP start violates constraint R4806 by 701.521787830
+
+Found heuristic solution: objective -0.0000000
+Presolve added 0 rows and 50 columns
+Presolve removed 70 rows and 0 columns
+Presolve time: 0.20s
+Presolved: 4964 rows, 881 columns, 111305 nonzeros
+Variable types: 123 continuous, 758 integer (144 binary)
+
+Root relaxation: objective 1.986737e+04, 3847 iterations, 0.55 seconds (1.42 work units)
+Another try with MIP start
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                    18678.103446 19867.3731  6.37%     -    0s
+     0     0 19867.3731    0  243 18678.1034 19867.3731  6.37%     -    0s
+H    0     0                    18820.985491 19867.3731  5.56%     -    0s
+     0     0 19865.5959    0  241 18820.9855 19865.5959  5.55%     -    1s
+     0     0 19865.3445    0  246 18820.9855 19865.3445  5.55%     -    1s
+     0     0 19865.3445    0  246 18820.9855 19865.3445  5.55%     -    1s
+     0     0 19865.2378    0  243 18820.9855 19865.2378  5.55%     -    1s
+     0     0 19865.2222    0  247 18820.9855 19865.2222  5.55%     -    1s
+     0     0 19844.8952    0  245 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  245 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  242 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  244 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  244 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  244 18820.9855 19844.8952  5.44%     -    1s
+     0     0 19844.8952    0  244 18820.9855 19844.8952  5.44%     -    2s
+H    0     0                    18822.747088 19844.8952  5.43%     -    2s
+     0     0 19844.8952    0  246 18822.7471 19844.8952  5.43%     -    2s
+     0     0 19844.8952    0  246 18822.7471 19844.8952  5.43%     -    2s
+     0     0 19844.8952    0  246 18822.7471 19844.8952  5.43%     -    2s
+H    0     0                    19378.650322 19844.8952  2.41%     -    2s
+     0     0 19844.8794    0  246 19378.6503 19844.8794  2.41%     -    2s
+     0     0 19844.8794    0  246 19378.6503 19844.8794  2.41%     -    2s
+     0     0 19844.8794    0  246 19378.6503 19844.8794  2.41%     -    2s
+     0     0 19844.8794    0  246 19378.6503 19844.8794  2.41%     -    2s
+     0     2 19844.8794    0  246 19378.6503 19844.8794  2.41%     -    2s
+H   13    16                    19379.468402 19807.6846  2.21%   379    3s
+H   23    43                    19634.884821 19805.1954  0.87%   357    4s
+H   27    43                    19638.144092 19805.1954  0.85%   318    4s
+
+Cutting planes:
+  Gomory: 2
+  MIR: 151
+
+Explored 42 nodes (15582 simplex iterations) in 4.09 seconds (7.65 work units)
+Thread count was 16 (of 16 available processors)
+
+Solution count 8: 19638.1 19634.9 19379.5 ... -0
+
+Optimal solution found (tolerance 1.00e-02)
+Best objective 1.963814409197e+04, best bound 1.980519544710e+04, gap 0.8506%
