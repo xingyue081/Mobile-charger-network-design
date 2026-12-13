@@ -1,0 +1,85 @@
+% !TEX root = ../mobile_charger_model.tex
+\section{Case Study}
+
+In this section, we demonstrate the charging network design with contextual mobile charger dispatch problem with real data and further draw managerial insights from the numerical results. 
+
+\subsection{Data Description}
+
+The case studies are based on the UrbanEV dataset published by Li et al. (2025). This dataset covers charging records from public charging stations in Shenzhen, China from September 1, 2022, to February 28, 2023. UrbanEV uses the traffic analysis zones (TAZs) delineated in Shenzhen's Sixth Resident Travel Survey. A TAZ is a geographic unit used in travel surveys to aggregate and analyze local travel activities and may contain multiple public charging stations. UrbanEV aggregates charging records by the TAZ in which each station is located. The processed hourly-level data covers 275 TAZs, 1,362 public charging stations, and 17,532 chargers. In our numerical experiments, we select Futian District as the study area, which contain 35 traffic analysis zones. This is because Futian is one of the most developed districts in Shenzhen and has a high concentration of electric vehicle users. After converting the traffic analysis zone polygons from WGS84 to GCJ-02 (WGS84 and GCJ-02 are coordinate systems), the internal points must fall within Futian District, and the there must be charging records available in the dataset. Additionally, 16 traffic analysis zones with internal points located in Futian but with no records were excluded from the model. Each zone \(i\in\mathcal I\) in the model corresponds to a traffic analysis zone and serves as the spatial unit for deploying fixed chargers and dispatching mobile chargers. In the following text, we will use “zone” to refer to “traffic analysis zone” for simplicity. 
+
+UrbanEV reports the charging volume for each zone on an hourly basis. Since the proposed model measures demand and supply capacity in terms of charging volume, we sum the charging volume for zone \(i\) during each hour of day \(t\) to obtain the daily demand \(d_{it}\) (kWh) for that zone. The records cover only charging activities that have already occurred and cannot capture unmet requests. So \(d_{it}\) is an empirical measure of the charging demand. However, it is reasonable to assume that the realized demand is a good approximation of the true demand because the occupancy rate of public charging stations in Shenzhen is relatively low and we can assume that most charging requests are fulfilled. 
+
+%TO-DO: Add a figure in the Appendix showing the locations of the 35 zones in Futian District.
+We select the locations of four existing ultra-fast charging stations in Futian District as candidate hubs. This is because the hubs must accommodate mobile chargers and provide "charge-centrally" operation and the construction of these four ultra-fast charging stations can prove that these locations are suitable to host hubs. Table X in the Appendix reports their coordinates in the GCJ-02 coordinate system. 
+
+Based on the 2022 and 2023 holiday schedules and associated workday adjustments published by the General Office of the State Council of China, we classify each date as a workday, a weekend day, or a holiday. All dates within an official holiday period are classified as holidays, including Saturdays and Sundays. Saturdays and Sundays designated as working days under the official schedule are classified as workdays. All other dates follow the standard workweek, with Monday through Friday classified as workdays and Saturdays and Sundays as weekend days. For example, October 1 - 7, 2022, were classified as holidays. Although October 8 and 9 fell on a Saturday and a Sunday, respectively, both were classified as workdays under the official schedule. Under this classification, the 181-day sample comprises 121 workdays, 40 weekend days, and 20 holidays.
+
+We divided the demand sample chronologically into training and test periods. The training period ran from September 1 to December 31, 2022, and comprised 122 days, including 83 workdays, 28 weekend days, and 11 holidays. The test period ran from January 1 to February 28, 2023, and comprised 59 days. We used the training data to determine the number of fixed chargers in each zone, the number of mobile chargers procured in each hub, and the dispatch plan for each date type. On each test day, we applied the dispatch plan selected during training for the corresponding day type and evaluated its out-of-sample performance using that day's demand in each zone.
+
+We use the training samples to estimate the mean demand, the demand covariance matrix, the ellipsoid radius, the probability of each day type, and the Wasserstein radius. All other parameters are given. Revenue for per kWh charging service is \(p=2\). The daily service capacity is \(v^f=170\) kWh per fixed charger and \(v^m=220\) kWh per mobile charger. The daily equivalent costs are \(c^f=145\) per fixed charger, \(c^m=205\) per mobile chargers, and \(180\) per hub. The transportation cost coefficient is \(\gamma=0.001\) per meter. We measure the distance from a hub to a zone as the Euclidean distance, in meters, between the hub and the zone's geometric center. The "charge-centrally" operation incurs round-trip transportation costs, while "charge-locally" operation incurs one-way transportation costs. "Charge-locally" operation also pays a charging service fee of \(g=0.25\) per kWh delivered by a mobile charger. Each hub can accommodate up to $50$ mobile chargers due to space constraints and grid limitations. Since "charge-locally" does not require hubs, we set the upper bound of the number of total mobile chargers for this operation at \(35\times 30=1{,}050\) vehicles.
+
+We solve the models with Gurobi 13.0.3 through AMPL. We run all experiments on a computer running Ubuntu 22.04.5 with an AMD Ryzen 7 5700G processor and 32 GB of RAM. Gurobi uses up to 16 threads and terminates each master problem solve when the relative optimality gap is at most \(1\%\).
+
+\subsection{Model Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Main results of the three operations}
+\label{tab:baseline-comparison}
+\begin{tabular}{lrrrr}
+\toprule
+Operation & Fixed chargers & Mobile chargers & Investment & Profit \\
+\midrule
+Fixed-charger-only & 260 & 0 & 37{,}700 & 37{,}831.53 \\
+Charge-centrally & 234 & 18 & 37{,}800 & 37{,}667.10 \\
+Charge-locally & 243 & 11 & 37{,}490 & 37{,}779.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figure/fig_charge_centrally_futian.pdf}
+    \caption{Fixed charger deployment and mobile charger dispatch in Futian under the charge-centrally operation}
+    \label{fig:charge-centrally-futian}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figure/fig_charge_locally_futian.pdf}
+    \caption{Fixed charger deployment and mobile charger dispatch in Futian under the charge-locally operation}
+    \label{fig:charge-locally-futian}
+\end{figure}
+
+Table \ref{tab:baseline-comparison} compares the average daily net profit of the three operations on the 59-day test window. Each day applies the saved plan of that day's date type to that day's charging demand, and the reported profit is the unweighted mean of the 59 daily values. The fixed-charger-only operation has the highest average, 37,831.53 yuan, followed by the charge-locally operation (37,779.17 yuan) and the charge-centrally operation (37,667.10 yuan). Relative to fixed-charger-only, the two hybrid operations are lower by 52.36 yuan (0.14\%) and 164.43 yuan (0.43\%) per day. At 365 days a year, those gaps are about 95,600 yuan and 300,100 yuan over five years, and about 191,100 yuan and 600,200 yuan over ten years.
+
+The charge-centrally solution uses 26 fewer fixed chargers but adds 18 mobile charging vehicles and one hub, so daily investment is 100 yuan higher. Figure \ref{fig:charge-centrally-futian} shows that the same fleet serves 5 zones on weekdays, 14 on weekends, and 9 on holidays, and that none of the five weekday zones receives a mobile charger on a weekend or a holiday. On the test window the unweighted mean charging revenue is 34.10 yuan per day above fixed-charger-only. The 38 weekdays pull this mean down: their mean revenue is 501.05 yuan lower, which contributes $-322.71$ yuan to the 59-day average, while the 12 weekend days and 9 holiday days contribute 202.52 yuan and 154.29 yuan. Round-trip transport averages 98.54 yuan per day. With the extra 100 yuan of investment, the test-window mean profit is 164.43 yuan lower than fixed-charger-only.
+
+\subsection{``Charge-centrally'' Operation Versus ``Charge-locally'' Operation}
+
+In the main results, the ``charge-centrally'' operation earns a higher profit than the ``charge-locally'' operation, but this need not hold under other cost parameters. We therefore vary the parameters that distinguish the two operations and compare their expected daily profits. The operations differ in where mobile chargers recharge overnight. The ``charge-centrally'' operation incurs the daily hub cost and a round-trip transportation cost \(2\gamma\delta_{ij}\) for each dispatch, but pays no overnight service fee. The ``charge-locally'' operation builds no hub, while it pays a service fee \(g\) on the electricity delivered by mobile chargers and incurs a one-way cost \(\gamma\delta_{ii'}\) only when a mobile charger moves across zones. Now we vary \(g\) and \(\gamma\) and compare the out-of-sample average daily profits of the two operations on the same 59 test days.
+
+
+
+
+
+
+\subsection{Value of Mobile Charger}
+
+When the charging-demand peaks of different date types fall in different zones, can mobile chargers raise the operator's profit? To answer this question, the deviation of zone \(i\)'s mean demand on date type \(l\) from that zone's mean over the training window is decomposed into a shift \(c_l\) common to every zone and a deviation \(e_{il}\) specific to the zone. Let \(\hat\mu_{il}\) be the training-window mean in zone \(i\) on date type \(l\), and let \(\bar\mu_i\) be the mean of zone \(i\) over the training window. Then
+\begin{equation}
+\hat\mu_{il}-\bar\mu_i=c_l+e_{il}.
+\label{eq:date-type-mean-split}
+\end{equation}
+For each training day of date type \(l\), demand in zone \(i\) is translated by \((\alpha-1)e_{il}\), where \(\alpha=0,0.1,\ldots,1\). Thus \(\alpha=1\) keeps the original sample. Before any truncation, \(\alpha=0\) removes the zone-specific deviations and retains only the shift common to every zone. Negative demand after the adjustment is set to zero. The ambiguity set at each value of \(\alpha\) is estimated again from the adjusted sample. Date-type probabilities, costs, and capacities are held fixed.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figure/fig_alpha_heterogeneity.pdf}
+    \caption{Returned feasible solutions as the spatial factor \(\alpha\) varies. (a)~Out-of-sample average daily profit on the 59-day test window, evaluated on the unshifted test demand. (b)~Number of fixed chargers. (c)~Number of mobile chargers.}
+    \label{fig:alpha-heterogeneity}
+\end{figure}
+
+Panel (a) of Figure~\ref{fig:alpha-heterogeneity} evaluates each returned solution on the same 59 test days and the unshifted test demand. The out-of-sample average is not monotone in \(\alpha\). From \(\alpha=0\) to \(\alpha=1\), the fixed-charger-only average changes by \(+1.08\) yuan per day and the charge-centrally average changes by \(-195.79\) yuan per day. Between these two values the fixed-charger-only solution installs three more fixed chargers (Figure~\ref{fig:alpha-heterogeneity}(b)). Spare capacity at a fixed charger cannot serve demand in another zone, whereas a mobile charger can be moved, with the date type, to a zone where demand is higher.
+
+The change in the number of fixed and mobile chargers shows when mobile chargers are worth considering. At \(\alpha\le 0.2\), the feasible solutions returned by both mixed operations install only fixed chargers (Figure~\ref{fig:alpha-heterogeneity}(c)). Charge-locally first installs one mobile charger at \(\alpha=0.3\). Charge-centrally first installs ten mobile chargers, and opens a hub, at \(\alpha=0.6\). Where the peaks are more separated across zones, the fixed-charger-only solution installs more fixed chargers, and the two mixed operations replace part of the fixed capacity with mobile chargers. At \(\alpha=1\), charge-centrally and charge-locally install 26 and 17 fewer fixed chargers (Figure~\ref{fig:alpha-heterogeneity}(b)) and hold 18 and 11 mobile chargers (Figure~\ref{fig:alpha-heterogeneity}(c)). On the test window their average daily profits are 164.43 and 52.36 yuan below the fixed-charger-only solution at the same \(\alpha\). Under the costs and the demand of the Futian case, the returned configuration can use only fixed chargers when the separation of peaks is weak. As the demand peaks of different date types separate further across zones, the same fleet can serve different zones on different date types, and the value of mobile capacity appears.

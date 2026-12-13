@@ -1,0 +1,236 @@
+% !TEX root = ../mobile_charger_model.tex
+\section{Solution Approach}
+
+In this section, we first show that the distributionally robust optimization (DRO) models \eqref{model:dro} and \eqref{model:dro-local} can be equivalently reformulated as finite mixed-integer linear programs (MILPs) \eqref{model:finite-milp} and \eqref{model:finite-milp-L}, respectively. 
+
+\subsection{Reformulation}
+
+% 在这个小节中，我们将模型 \eqref{model:dro} 重构为有限的混合整数线性规划（MILP）。由于 \eqref{model:dro-local} 是 \eqref{model:dro} 的特例，重构方法同样适用于 \eqref{model:dro-local}。
+
+% %%%%%%%%%%%%%%%%%%%%%%%%DRO到RO%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 给定网络配置和各日期类型的派遣方案，模型 \eqref{model:dro} 通过 $\inf_{\mathbb P\in\mathcal A}$ 评估最坏期望日运营利润。为将对概率分布的优化转化为对需求向量的优化，我们利用 $W_\infty$ 距离对每个历史样本的运输距离分别设限这一性质。当 $\mathbb P_l\in\mathcal A_l$ 时，每个保留样本的概率质量只能转移到距该样本不超过 $\epsilon_l$ 且仍位于支持集 $\Omega$ 内的需求向量。参照 Zhang et al.\ (2026, Appendix C) 的分解，对每个 $l\in\mathcal S$ 与每个 $t\in\mathcal T_{l,\Omega}$，定义局部需求集合
+% \begin{equation}
+% \Lambda_l^t:=\Big\{\bm d\in\Omega:\ \|\bm d-\hat{\bm d}^t\|_\infty\le\epsilon_l\Big\}.
+% \label{eq:local-set}
+% \end{equation}
+% 在 $\Lambda_l^t$ 内，各分区的日需求相对历史样本 $\hat{\bm d}^t$ 最多偏离 $\epsilon_l$ kWh。由于 $\hat{\bm d}^t\in\Omega$ 且 $\epsilon_l\ge0$，每个局部集合至少包含对应的历史样本。又由于 $\Omega=\mathcal E\cap\mathbb R_+^{|\mathcal I|}$，将需求非负性并入盒约束的下界后，局部集合可写成椭球与截断盒的交集。
+% \begin{equation}
+% \Lambda_l^t=\mathcal E\cap\prod_{i\in\mathcal I}\big[\max\{0,\hat d_i^t-\epsilon_l\},\ \hat d_i^t+\epsilon_l\big].
+% \label{eq:local-set-box}
+% \end{equation}
+
+% 运营商在日期类型已知、当日需求尚未实现时执行派遣方案，因此，同一日期类型下的所有局部需求集合都用同一套方案 $\bm z_l$ 评估。对每个保留样本，最坏情形可通过将其全部概率质量集中在局部集合内使运营利润最低的需求向量上达到。由于各样本的概率质量可以在各自的局部集合内独立分配，将这些局部最小值加权求和，即可得到最坏期望日运营利润。
+
+% \begin{proposition}[Charge-centrally 的 DRO--RO 等价]\label{prop:dro-ro}
+% 模型 \eqref{model:dro} 等价于以下鲁棒优化（RO）模型。
+% \begin{equation}
+% \tag{RO-C}
+% \label{model:ro}
+% \begin{aligned}
+% \max_{\bm x,\bm y,\bm m,\bm n,\bm z}\quad
+% &-\sum_{j\in\mathcal J}f_jx_j
+% -c^m\sum_{j\in\mathcal J}m_j
+% -c^f\sum_{i\in\mathcal I}n_i
+% +\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}
+% \sum_{t\in\mathcal T_{l,\Omega}}
+% \min_{\bm d\in\Lambda_l^t}\pi^C(\bm n,\bm z_l,\bm d)\\[0.4em]
+% \mathrm{s.t.}\quad
+% &\text{式 (SP) 中的全部约束。}
+% \end{aligned}
+% \end{equation}
+% 两个模型具有相同的可行域，且对每个可行决策给出相同的目标值。
+% \end{proposition}
+
+% 证明见附录~\ref{app:dro-ro-C}。
+
+% 在 \eqref{model:ro} 中，目标函数的前三项扣除枢纽、移动充电桩和固定充电桩的投资成本。最后一项先在每个日期类型内对各样本的局部最坏运营利润取平均，再按日期类型的发生概率 $q_l$ 加权。因此，每个保留样本的总权重为 $q_l/N_{l,\Omega}$。若某一日期类型满足 $\epsilon_l=0$，则 $\Lambda_l^t=\{\hat{\bm d}^t\}$，该类型的运营利润直接按保留样本取平均。当所有日期类型的半径均为零时，模型退化为加权样本平均近似（SAA）。
+
+
+In this subsection, we reformulate model \eqref{model:dro} as a finite mixed-integer linear program (MILP). Since model \eqref{model:dro-local} is a special case of model \eqref{model:dro}, the same reformulation approach applies to \eqref{model:dro-local}.
+
+%%%%%%%%%%%%%%%%%%%%%%%% DRO to RO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+For a given network design and mobile charger dispatch plan for each date type, model \eqref{model:dro} evaluates the worst-case expected daily operating profit by taking the infimum over $\mathbb P\in\mathcal A$. To replace the optimisation over probability distributions with optimisation over demand vectors, we use the fact that the $W_\infty$ distance bounds how far probability mass can be transported from each historical sample. When $\mathbb P_l\in\mathcal A_l$, the probability mass associated with each retained sample can be transported only to demand vectors in the support set $\Omega$ that lie within $\epsilon_l$ of that sample. Following the decomposition in Zhang et al.\ (2026, Appendix C), we define a local uncertainty set for each $l\in\mathcal S$ and $t\in\mathcal T_{l,\Omega}$: $\Lambda_l^t:=\Big\{\bm d\in\Omega:\ \|\bm d-\hat{\bm d}^t\|_\infty\le\epsilon_l\Big\}$.
+% \begin{equation}
+% \Lambda_l^t:=\Big\{\bm d\in\Omega:\ \|\bm d-\hat{\bm d}^t\|_\infty\le\epsilon_l\Big\}.
+% \label{eq:local-set}
+% \end{equation}
+Within $\Lambda_l^t$, daily demand in each zone can differ from the corresponding historical sample in $\hat{\bm d}^t$ by at most $\epsilon_l$ kWh. Since $\hat{\bm d}^t\in\Omega$ and $\epsilon_l\ge0$, each local uncertainty set contains its corresponding historical sample. Since $\Omega=\mathcal E\cap\mathbb R_+^{|\mathcal I|}$, we incorporate demand nonnegativity into the lower bounds of the box constraints and express the local uncertainty set as the intersection of the ellipsoid and the resulting truncated box, denoted by $\Lambda_l^t=\mathcal E\cap\prod_{i\in\mathcal I}\big[\max\{0,\hat d_i^t-\epsilon_l\},\ \hat d_i^t+\epsilon_l\big]$. 
+% \begin{equation}
+% \Lambda_l^t=\mathcal E\cap\prod_{i\in\mathcal I}\big[\max\{0,\hat d_i^t-\epsilon_l\},\ \hat d_i^t+\epsilon_l\big].
+% \label{eq:local-set-box}
+% \end{equation}
+
+The operator implements the dispatch plan once the date type is known and before daily demand is realized. Thus, we use the same dispatch plan $\bm z_l$ to evaluate operating profit over all local uncertainty sets for date type $l$. For each retained sample, the local worst case is attained by concentrating all of the sample's probability mass on a demand vector that minimizes operating profit within its local uncertainty set. Because the probability mass of each sample can be allocated independently within its own set, the weighted sum of these minima gives the worst-case expected daily operating profit.
+
+\begin{proposition}\label{prop:dro-ro}
+Model \eqref{model:dro} is equivalent to the following robust optimisation (RO) model.
+\begin{equation}
+\tag{RO-C}
+\label{model:ro}
+\begin{aligned}
+\max_{\bm x,\bm y,\bm m,\bm n,\bm z}\quad
+&-\sum_{j\in\mathcal J}f_jx_j
+-c^m\sum_{j\in\mathcal J}m_j
+-c^f\sum_{i\in\mathcal I}n_i
++\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}
+\sum_{t\in\mathcal T_{l,\Omega}}
+\min_{\bm d\in\Lambda_l^t}\pi^C(\bm n,\bm z_l,\bm d)\\[0.4em]
+\mathrm{s.t.}\quad
+&\text{all constraints in (SP).}
+\end{aligned}
+\end{equation}
+The two models have the same feasible region and yield the same objective value for every feasible decision.
+\end{proposition}
+
+% Proof: See Appendix~\ref{app:dro-ro-C}.
+
+The first three terms of the objective in \eqref{model:ro} deduct the investment costs of hubs, mobile chargers, and fixed chargers. The last term averages the local worst-case operating profits within each date type and then weights each average by the date-type probability $q_l$. Thus, each retained sample receives an overall weight of $q_l/N_{l,\Omega}$. If $\epsilon_l=0$ for a given date type, then $\Lambda_l^t=\{\hat{\bm d}^t\}$, and the operating profit for that date type is obtained by averaging the profits evaluated at the retained samples. When the Wasserstein radii are zero for all date types, the model reduces to a weighted sample average approximation (SAA).
+
+%%%%%%%%%%%%%%%%%%%%%%%%DRO到RO%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%RO-MILP%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+The objective function of model \eqref{model:ro} includes the worst-case operating profit for each sample $(l,t)$ over its local demand uncertainty set $\Lambda_l^t$. To incorporate this minimum into an MILP, we first express the operating profit as the minimum of finitely many affine functions. Once an affine function is selected, the coefficients of its demand term are fixed. We can therefore compute the minimum of that term separately and use it as a constant in the linear constraints on the network design and dispatch decisions.
+
+The charging revenue in zone $i$ depends on the smaller of demand and total service capacity. When demand does not exceed total service capacity, the revenue is $p\,d_i$. When demand exceeds total service capacity, the revenue is $p\big(v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}\big)$. Let $a_i=0$ select the demand term and $a_i=1$ select the capacity term, and let $\mathcal K:=\{0,1\}^{|\mathcal I|}$. For any $\bm a=(a_i)_{i\in\mathcal I}\in\mathcal K$, define
+\begin{equation}
+\bm g(\bm a):=p\,\bm a-p\,\bm 1,
+\label{eq:direction}
+\end{equation}
+where $\bm 1\in\mathbb R^{|\mathcal I|}$ is the vector of ones. For each $l\in\mathcal S$, summing the revenues selected by $\bm a$ across zones and subtracting the round-trip transportation costs gives
+\begin{equation}
+\phi_{\bm a,l}(\bm n,\bm z_l,\bm d)
+:=-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}
+-\bm g(\bm a)^\top\bm d
++p\sum_{i\in\mathcal I}a_i\Big(v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}\Big).
+\label{eq:affine-piece}
+\end{equation}
+When $p\ge0$, minimizing over $\mathcal K$ selects the smaller of the demand and capacity terms in each zone. Thus, for any $l\in\mathcal S$, $(\bm n,\bm z_l)$, and $\bm d\in\mathbb R^{|\mathcal I|}$, we have
+\begin{equation}
+\pi^C(\bm n,\bm z_l,\bm d)=\min_{\bm a\in\mathcal K}\phi_{\bm a,l}(\bm n,\bm z_l,\bm d).
+\label{eq:profit-min}
+\end{equation}
+
+For a fixed index vector $\bm a$, the only demand-dependent term in \eqref{eq:affine-piece} is $-\bm g(\bm a)^\top\bm d$, whose coefficients are determined by $p$ and $\bm a$. For $l\in\mathcal S$, $t\in\mathcal T_{l,\Omega}$, and $\bm a\in\mathcal K$, define
+\begin{equation}
+h_{lt}(\bm a):=\max_{\bm d\in\Lambda_l^t}\ \bm g(\bm a)^\top\bm d.
+\label{eq:support-value}
+\end{equation}
+The value $h_{lt}(\bm a)$ is the support function of $\Lambda_l^t$ evaluated in the direction $\bm g(\bm a)$, so $-h_{lt}(\bm a)$ is the minimum of the corresponding demand term. By \eqref{eq:profit-min}, we can first minimize over $\Lambda_l^t$ for each $\bm a$ and then minimize over $\mathcal K$. This gives the following lemma.
+
+\begin{lemma}\label{lem:local-worst}
+Suppose $p\ge0$, $l\in\mathcal S$, and $t\in\mathcal T_{l,\Omega}$. For each $\bm a\in\mathcal K$, the maximum in \eqref{eq:support-value} is attained and finite. For any $(\bm n,\bm z_l)$, we have
+\begin{equation}
+\min_{\bm d\in\Lambda_l^t}\pi^C(\bm n,\bm z_l,\bm d)
+=\min_{\bm a\in\mathcal K}\Big\{
+-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}
++p\sum_{i\in\mathcal I}a_i\Big(v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}\Big)
+-h_{lt}(\bm a)\Big\}.
+\label{eq:worst-profit-pieces}
+\end{equation}
+\end{lemma}
+% The proof is given in Appendix~\ref{app:reformulation-C}.
+
+Equation \eqref{eq:worst-profit-pieces} expresses the sample-specific worst-case operating profit as the minimum of finitely many affine functions of $(\bm n,\bm z_l)$. For a given $(l,t,\bm a)$, $h_{lt}(\bm a)$ depends only on $\Lambda_l^t$ and $\bm g(\bm a)$ and is therefore a constant in the configuration and dispatch problem. In particular,
+$h_{lt}(\bm a)=-p\min_{\bm d\in\Lambda_l^t}\sum_{i:\,a_i=0}d_i\le0$.
+The minimum is taken over a single demand vector $\bm d$, preserving the joint restrictions that the ellipsoid imposes on demand across zones.
+
+% To compute $h_{lt}(\bm a)$, we use \eqref{eq:local-set-box} to write the lower and upper bounds of the box for sample $(l,t)$ as
+\begin{equation}
+\underline d_{lt,i}:=\max\{0,\hat d_i^t-\epsilon_l\},
+\qquad
+\overline d_{lt,i}:=\hat d_i^t+\epsilon_l,
+\qquad i\in\mathcal I,
+\label{eq:box-bounds}
+\end{equation}
+so that $\Lambda_l^t=\mathcal E\cap[\underline{\bm d}_{lt},\overline{\bm d}_{lt}]$.
+Let $\tilde\Sigma=\bm L\bm L^\top$. We can then write \eqref{eq:support-value} as
+\begin{equation}
+h_{lt}(\bm a)=\max_{\bm d}\ \bm g(\bm a)^\top\bm d
+\quad\mathrm{s.t.}\quad
+\big\|\bm L^{-1}(\bm d-\hat{\bm\mu})\big\|_2\le r,\quad
+\underline{\bm d}_{lt}\le\bm d\le\overline{\bm d}_{lt}.
+\label{model:h-socp}
+\end{equation}
+Problem \eqref{model:h-socp} is a second-order cone program (SOCP) with box constraints and one second-order cone constraint. Its optimal value enters the MILP below as a constant.
+
+For each $l\in\mathcal S$ and $t\in\mathcal T_{l,\Omega}$, introduce a continuous variable $\eta_{lt}\in\mathbb R$ and let $\bm\eta:=(\eta_{lt})_{l\in\mathcal S,\,t\in\mathcal T_{l,\Omega}}$. We constrain $\eta_{lt}$ to be no greater than each affine function on the right-hand side of \eqref{eq:worst-profit-pieces}. For any feasible configuration and dispatch decisions, the largest feasible value of $\eta_{lt}$ is the sample-specific worst-case operating profit. Because $\eta_{lt}$ has a positive weight $q_l/N_{l,\Omega}$ in the objective, maximizing over $\bm\eta$ sets each $\eta_{lt}$ to this upper bound. Thus, for every fixed choice of the original decisions, the optimized MILP objective value equals the RO objective value for those decisions.
+
+Let $\mathcal X$ denote the set of original decisions $(\bm x,\bm y,\bm m,\bm n,\bm z)$ that satisfy all constraints of \eqref{model:sp}. The following theorem gives the equivalent reformulation of the charge-centrally model.
+
+\begin{theorem}\label{thm:reformulation}
+Suppose $p\ge0$, $q_l>0$, $N_{l,\Omega}\ge1$, $\epsilon_l\ge0$ ($l\in\mathcal S$), and $M_j^m,\bar n_i<\infty$. Then $\mathcal X$ is nonempty and finite, and model \eqref{model:ro} is equivalent to the following mixed-integer linear program
+\begin{equation}
+\tag{MILP}
+\label{model:finite-milp}
+\begin{aligned}
+\max_{\bm x,\bm y,\bm m,\bm n,\bm z,\bm\eta}\quad
+&-\sum_{j\in\mathcal J}f_jx_j-c^m\sum_{j\in\mathcal J}m_j-c^f\sum_{i\in\mathcal I}n_i
++\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\eta_{lt}\\[0.4em]
+\mathrm{s.t.}\quad
+&(\bm x,\bm y,\bm m,\bm n,\bm z)\ \text{satisfy the constraints of \eqref{model:sp}},\\
+&\eta_{lt}\le -\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}
++p\sum_{i\in\mathcal I}a_i\Big(v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}\Big)-h_{lt}(\bm a),
+\quad \forall l\in\mathcal S,\ t\in\mathcal T_{l,\Omega},\ \bm a\in\mathcal K,\\
+&\eta_{lt}\in\mathbb R,\qquad\forall l\in\mathcal S,\ t\in\mathcal T_{l,\Omega}.
+\end{aligned}
+\end{equation}
+Models \eqref{model:ro} and \eqref{model:finite-milp} both attain an optimum and have the same optimal value and the same set of optimal solutions in the original decision variables $(\bm x,\bm y,\bm m,\bm n,\bm z)$. By Proposition~\ref{prop:dro-ro}, this result also applies to the original DRO model \eqref{model:dro}.
+\end{theorem}
+% The proof is given in Appendix~\ref{app:reformulation-C}.
+
+Now we apply the same reformulation to the charge-locally model. %这里也写成一个theorem，和上面一样。
+
+\begin{equation}
+\tag{MILP-L}
+\label{model:finite-milp-L}
+\begin{aligned}
+\max_{\bm n,m,\bm z,\bm w,\bm\eta}\quad
+&-c^f\sum_{i\in\mathcal I}n_i-c^m m-R(\bm w)
++\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\eta_{lt}\\[0.4em]
+\mathrm{s.t.}\quad
+&(\bm n,m,\bm z,\bm w)\ \text{satisfy the constraints of \eqref{model:local-X}},\\
+&\eta_{lt}\le\beta_{\bm\alpha l}(\bm n,\bm z_l)-h^L_{lt}(\bm\alpha),
+\qquad\forall l\in\mathcal S,\ t\in\mathcal T_{l,\Omega},\ \bm\alpha\in\mathcal K^L,\\
+&\eta_{lt}\in\mathbb R,\qquad\forall l\in\mathcal S,\ t\in\mathcal T_{l,\Omega}.
+\end{aligned}
+\end{equation}
+% The proof of equivalence between models \eqref{model:ro-local} and \eqref{model:finite-milp-L} is given in Appendix~\ref{app:reformulation-D}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%RO-MILP%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Constraint Generation}
+
+The \eqref{model:finite-milp} reformulation contains $2^{|\mathcal I|}$ profit constraints for each retained demand sample, since each zone contributes two affine pieces to the operating profit. Enumerating all patterns and computing their support values in advance becomes impractical as the number of zones grows. We therefore use constraint generation (CG) to add these constraints as needed.
+
+Take the charge-centrally model for example, we initialise the restricted master problem with the all-zero and all-one patterns for each sample. At each iteration, we solve the restricted MILP and fix the resulting network design and dispatch decisions. For each sample $(l,t)$, we solve a mixed-integer quadratically constrained separation problem that minimises operating profit over $\Lambda_l^t$. If the resulting profit is below the master value $\eta_{lt}$ by more than the separation tolerance, we add the constraint associated with the identified pattern. The best bound of the restricted master is an upper bound on the full MILP. Re-evaluating the returned design and dispatch on every retained sample gives the objective of a feasible plan, and hence a lower bound. We stop when the relative gap between the best upper and lower bounds recorded across iterations falls within tolerance, and we keep the plan that attains the best lower bound.
+
+We conduct simulation experiments to evaluate the performance of the CG algorithm. We compare CG with the full MILP approach, which computes all support values before passing the complete model to Gurobi. We test five instances at each of three sizes (5, 10, and 15 zones), with three candidate hubs in every instance and a target relative optimality gap of $10^{-4}$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Computational performance of the full MILP and constraint generation}
+    \label{tab:computational-performance}
+    \begin{minipage}{\linewidth}
+        \centering
+        \small
+        \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrrrrr@{}}
+            \toprule
+            & & \multicolumn{3}{c}{Full MILP (Gurobi)} & \multicolumn{4}{c}{Constraint generation} \\
+            \cmidrule(lr){3-5}\cmidrule(lr){6-9}
+            Zones & Hubs & Solved & Time (s) & Gap & Solved & Time (s) & Iterations & Gap \\
+            \midrule
+            5  & 3 & 100\% & 124.26   & -- & 100\% & 59.10  & 10.20 & -- \\
+            10 & 3 & 100\% & 4,159.99 & -- & 100\% & 107.64 & 18.40 & -- \\
+            15 & 3 & 0\%   & --       & -- & 100\% & 219.48 & 29.40 & -- \\
+            \bottomrule
+        \end{tabular*}\par\smallskip
+        \raggedright\footnotesize
+        Notes. Each size has five instances. Solved denotes the percentage of instances that reached a relative optimality gap of $10^{-4}$. Wall-clock time and iterations are averaged over solved instances. Gap denotes the mean relative optimality gap for runs that stopped at the time limit with an available gap. Full MILP time includes computing all support values. At 15 zones, this step exceeded one hour before the full MILP could be built.
+    \end{minipage}
+\end{table}
+
+Table~\ref{tab:computational-performance} shows that both approaches reach the target optimality gap for all instances with 5 and 10 zones. The ratio of the full MILP's mean runtime to that of CG increases from 2.1 for 5 zones to 38.6 for 10 zones. For each of the five 15-zone instances, computing the support values takes more than one hour, so the full MILP is never passed to Gurobi. CG solves all five instances in an average of 219.48 seconds. These results show that enumerating all patterns and computing their support values before solving the full MILP is a bottleneck. CG adds profit constraints only when it detects violations.

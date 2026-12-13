@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage[paperwidth=11.15cm,paperheight=4.95cm,margin=2.2mm]{geometry}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newsavebox{\perfbox}
+\begin{document}
+\small
+\sbox{\perfbox}{%
+\begin{tabular}{@{}cc ccc cccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Gurobi} & \multicolumn{4}{c}{Constraint generation} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-9}
+\# I & \# H & Ratio & Time & Gap & Ratio & Time & Iterations & Gap \\
+\midrule
+5  & 3 & 100\% & 124.26  & -- & 100\% & 59.10  & 10.20 & -- \\
+10 & 3 & 100\% & 4159.99 & -- & 100\% & 107.64 & 18.40 & -- \\
+15 & 3 & 0\%   & --      & -- & 100\% & 219.48 & 29.40 & -- \\
+\bottomrule
+\end{tabular}}
+\noindent\usebox{\perfbox}\par
+\vspace{0.45em}
+\noindent\parbox{\wd\perfbox}{\footnotesize
+Notes.
+``\# I'': number of zones;
+``\# H'': number of hubs.
+Ratio is the percentage of five instances solved to a relative gap of \(10^{-4}\).
+Gap is the average optimality gap when a run stops at the time limit.
+Time and Iterations average the solved instances only.
+Time is wall-clock seconds.
+For Gurobi it includes computing every support value; at 15 zones that computation does not finish within one hour, so the model is not built.}\par
+\end{document}

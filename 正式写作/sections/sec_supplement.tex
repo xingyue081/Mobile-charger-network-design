@@ -1,0 +1,494 @@
+% !TEX root = ../mobile_charger_model.tex
+\section{Supplement}
+
+\appendix
+
+\section{命题~\ref{prop:dro-ro} 的证明}
+\label{app:dro-ro-C}
+
+\begin{proof}
+固定任一满足 \eqref{model:sp} 约束的决策 $(\bm x,\bm y,\bm m,\bm n,\bm z)$。
+\eqref{model:dro} 与 \eqref{model:ro} 的目标函数中，前三项投资成本完全相同，
+所以只需证明下面的恒等式：
+\begin{equation}
+\inf_{\mathbb P\in\mathcal A}\mathbb E_{\mathbb P}\big[\pi^C(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}\frac{q_l}{N_{l,\Omega}}
+\sum_{n=1}^{N_{l,\Omega}}
+\min_{\tilde{\bm d}\in\Lambda_l^n}\pi^C(\bm n,\bm z_l,\tilde{\bm d}).
+\label{eq:event-sample-decomposition}
+\end{equation}
+
+
+\textbf{第 1 步：按 date type 分解。}
+由 $\min\{\cdot,\cdot\}$ 与正部函数的连续性，
+$\pi^C(\bm n,\bm z_s,\tilde{\bm d})$ 关于 $\bm d$ 连续；$\Omega$ 紧，故 $\pi^C(\bm n,\bm z_s,\tilde{\bm d})$ 在 $\Omega$ 上有界，所有期望都有定义。
+对任意 $\mathbb P\in\mathcal A$，记 $\mathbb P_l:=\mathbb P_{\tilde{\bm d}\mid s=l}$
+（因 $\mathbb P(s=l)=q_l>0$，条件分布有定义）。由全期望公式，
+\begin{equation}
+\mathbb E_{\mathbb P}\big[\pi^C(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}\mathbb P(s=l)\,\mathbb E_{\mathbb P_l}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))]
+=\sum_{l\in S}q_l\,\mathbb E_{\mathbb P_l}[\pi^C(\bm n,\bm z_s,\tilde{\bm d})].
+\label{eq:total-expectation}
+\end{equation}
+反之，对任意 $(\mathbb P_l)_{l\in S}\in\prod_{l\in S}\mathcal A_l$，
+$\mathbb P:=\sum_{l\in S}q_l\,\mathbb P_l\otimes\delta_l$ 属于 $\mathcal A$
+（$\delta_l$ 为 $S$ 上集中于 $l$ 的 Dirac 测度）。
+所以 $\mathbb P\mapsto(\mathbb P_l)_{l\in S}$ 是 $\mathcal A$ 到 $\prod_{l}\mathcal A_l$ 的双射：
+$\mathcal A$ 固定了 $\mathbb P(s=l)$，且不同 date type 的条件分布之间没有任何耦合约束。
+\eqref{eq:total-expectation} 右端的第 $l$ 项只依赖 $\mathbb P_l$，
+因此下确界可以逐项取：
+\begin{equation}
+\inf_{\mathbb P\in\mathcal A}\mathbb E_{\mathbb P}\big[\pi^C(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}q_l\inf_{\mathbb P_l\in\mathcal A_l}\mathbb E_{\mathbb P_l}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))].
+\label{eq:split-by-type}
+\end{equation}
+下面固定 $l\in S$，处理 \eqref{eq:split-by-type} 中的内层问题。
+
+\textbf{第 2 步：$W_\infty$ 球的耦合刻画。}
+回忆 type-$\infty$ Wasserstein 距离的定义：
+\[
+W_\infty(\mathbb P_l,\hat{\mathbb P}_{l,\Omega})
+=\inf\Big\{\Pi\text{-}\operatorname*{ess\,sup}\|\bm d-\bm d'\|_\infty:\ 
+\Pi\in\mathcal P(\Omega\times\Omega)\ \text{的两个边缘分布分别为}\ \mathbb P_l\ \text{与}\ \hat{\mathbb P}_{l,\Omega}\Big\},
+\]
+其中 $\Pi\text{-}\operatorname*{ess\,sup}\|\bm d-\bm d'\|_\infty:=\inf\{\phi:\Pi(\|\bm d-\bm d'\|_\infty>\phi)=0\}$。
+因为 $\Omega\times\Omega$ 是紧集，满足给定边缘分布的耦合构成的集合是弱紧的，
+这个下确界可以取到，所以
+\begin{equation}
+\mathbb P_l\in\mathcal A_l
+\iff
+\exists\,\Pi\in\mathcal P(\Omega\times\Omega)\ \text{以}\ \mathbb P_l,\hat{\mathbb P}_{l,\Omega}\ \text{为边缘分布，使}\ 
+\Pi\big(\|\bm d-\bm d'\|_\infty\le\epsilon_l\big)=1.
+\label{eq:coupling-char}
+\end{equation}
+（这是 Zhang et al.\ 刻画 $\mathcal A$ 时同样隐含使用的等价。）
+
+\textbf{第 3 步：沿经验分布的原子拆分（必要性）。}
+设 $\mathbb P_l\in\mathcal A_l$，取满足 \eqref{eq:coupling-char} 的耦合 $\Pi$。
+先假设 $\hat{\bm d}^{l,1},\ldots,\hat{\bm d}^{l,N_{l,\Omega}}$ 两两不同
+（重复样本的情形见本步末尾）。此时 $\hat{\mathbb P}_{l,\Omega}$ 在每个 $\hat{\bm d}^{l,n}$ 上的质量为 $1/N_{l,\Omega}$，
+对 Borel 集 $B\subseteq\Omega$ 定义
+\[
+\mathbb P_{ln}(B):=N_{l,\Omega}\,\Pi\big(B\times\{\hat{\bm d}^{l,n}\}\big).
+\]
+这就是给定 $\bm d'=\hat{\bm d}^{l,n}$ 时 $\bm d$ 的条件分布。由 $\Pi$ 的第二个边缘分布是 $\hat{\mathbb P}_{l,\Omega}$，
+有 $\mathbb P_{ln}(\Omega)=N_{l,\Omega}\cdot\frac1{N_{l,\Omega}}=1$，即 $\mathbb P_{ln}\in\mathcal P(\Omega)$。
+由于 $\Pi$ 的第二个边缘分布集中在这些原子上，对任意 Borel 集 $B\subseteq\Omega$，
+\begin{equation}
+\mathbb P_l(B)=\Pi(B\times\Omega)
+=\sum_{n=1}^{N_{l,\Omega}}\Pi\big(B\times\{\hat{\bm d}^{l,n}\}\big)
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}(B),
+\label{eq:mixture}
+\end{equation}
+即 $\mathbb P_l=\frac1{N_{l,\Omega}}\sum_{n}\mathbb P_{ln}$。
+记 $F_{ln}:=\{\bm d\in\Omega:\|\bm d-\hat{\bm d}^{l,n}\|_\infty\le\epsilon_l\}=\Lambda_l^n$，
+同样按原子拆开 \eqref{eq:coupling-char} 中的约束：
+\[
+1=\Pi\big(\|\bm d-\bm d'\|_\infty\le\epsilon_l\big)
+=\sum_{n=1}^{N_{l,\Omega}}\Pi\big(\Lambda_l^n\times\{\hat{\bm d}^{l,n}\}\big)
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}(\Lambda_l^n).
+\]
+每个 $\mathbb P_{ln}(\Lambda_l^n)\le1$，而它们的算术平均等于 $1$，所以必须
+$\mathbb P_{ln}(\Lambda_l^n)=1$ 对所有 $n$ 成立，即 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$。
+
+\emph{重复样本。}若若干个样本相同，则合并后的原子质量为 $k/N_{l,\Omega}$（$k$ 为重复次数），
+把该原子上的条件分布复制给这 $k$ 个编号即可。这些编号对应的局部集合 $\Lambda_l^n$ 相同，
+\eqref{eq:mixture} 及其后的论证不变。
+
+\textbf{第 4 步：反向混合（充分性）。}
+反之，任取 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$，$n=1,\ldots,N_{l,\Omega}$，令
+\[
+\mathbb P_l:=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln},
+\qquad
+\Pi:=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}\otimes\delta_{\hat{\bm d}^{l,n}}.
+\]
+则 $\Pi\in\mathcal P(\Omega\times\Omega)$，它的第一个边缘分布是 $\mathbb P_l$，第二个边缘分布是 $\hat{\mathbb P}_{l,\Omega}$；
+并且 $\Pi$ 的质量全部落在 $\bigcup_n\Lambda_l^n\times\{\hat{\bm d}^{l,n}\}\subseteq\{\|\bm d-\bm d'\|_\infty\le\epsilon_l\}$ 中。
+由 \eqref{eq:coupling-char}，$\mathbb P_l\in\mathcal A_l$。结合第 3 步，得到集合等式
+\begin{equation}
+\mathcal A_l=\Big\{\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}:\ 
+\mathbb P_{ln}\in\mathcal P(\Lambda_l^n),\ n=1,\ldots,N_{l,\Omega}\Big\}.
+\label{eq:ambiguity-mixture}
+\end{equation}
+也就是说，$\mathcal A_l$ 中的每个分布，都是把每个经验样本 $\hat{\bm d}^{l,n}$
+（权重 $1/N_{l,\Omega}$ 不变）移动到其局部集合 $\Lambda_l^n$ 内所得到的分布。
+
+\textbf{第 5 步：按样本分离，并化为点问题。}
+由 \eqref{eq:ambiguity-mixture} 与期望的线性性，
+\[
+\inf_{\mathbb P_l\in\mathcal A_l}\mathbb E_{\mathbb P_l}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))]
+=\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n),\ \forall n}\ 
+\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb E_{\mathbb P_{ln}}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))]
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\ 
+\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)}\mathbb E_{\mathbb P_{ln}}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))].
+\]
+第二个等号成立，是因为第 $n$ 项只依赖 $\mathbb P_{ln}$，各变量的可行域是乘积结构。
+最后处理每个样本的内层问题。$\Lambda_l^n$ 非空紧，$\pi^C(\bm n,\bm z_s,\tilde{\bm d})$ 连续，所以 $\pi^C(\bm n,\bm z_s,\tilde{\bm d})$ 在 $\Lambda_l^n$ 上取到最小值。
+一方面，对任意 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$ 有
+$\mathbb E_{\mathbb P_{ln}}[\pi^C(\bm n,\bm z_s,\tilde{\bm d})]\ge\min_{\bm d\in\Lambda_l^n}\pi^C(\bm n,\bm z_s,\bm d)$；
+另一方面，取最小值点处的 Dirac 分布，它属于 $\mathcal P(\Lambda_l^n)$ 且取到该下界。故
+\begin{equation}
+\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)}\mathbb E_{\mathbb P_{ln}}[\pi^C(\bm n,\bm z_s,\tilde{\bm d}))]
+=\min_{\tilde{\bm d}\in\Lambda_l^n}\pi^C(\bm n,\bm z_s,\tilde{\bm d})).
+\label{eq:dirac}
+\end{equation}
+
+\textbf{第 6 步：汇总。}
+把 \eqref{eq:dirac} 代入第 5 步，再代入 \eqref{eq:split-by-type}，即得
+\eqref{eq:event-sample-decomposition}。
+
+最后比较可行域。\eqref{model:dro} 与 \eqref{model:ro} 的约束都是 \eqref{model:sp} 的约束，
+且这些约束只涉及 $(\bm x,\bm y,\bm m,\bm n,\bm z)$，不含 $\tilde{\bm d}$ 与分布 $\mathbb P$，
+所以可行域相同。\eqref{eq:event-sample-decomposition} 又说明两个问题在每个可行决策处目标值相等，
+因此二者等价。
+\end{proof}
+
+\section{命题~\ref{prop:dro-ro-L} 的证明}
+\label{app:dro-ro-L}
+
+\begin{proof}
+固定任一满足 \eqref{model:local-X} 约束的决策 $(\bm n,m,\bm z,\bm w)$。
+\eqref{model:dro-local} 与 \eqref{model:ro-local} 的目标函数中，前两项投资成本与 $-R(\bm w)$ 完全相同，
+所以只需证明下面的恒等式：
+\begin{equation}
+\inf_{\mathbb P\in\mathcal A}\mathbb E_{\mathbb P}\big[\pi^L(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}\frac{q_l}{N_{l,\Omega}}
+\sum_{n=1}^{N_{l,\Omega}}
+\min_{\tilde{\bm d}\in\Lambda_l^n}\pi^L(\bm n,\bm z_l,\tilde{\bm d}).
+\label{eq:event-sample-decomposition-L}
+\end{equation}
+
+
+\textbf{第 1 步：按 date type 分解。}
+由 $\min\{\cdot,\cdot\}$ 与正部函数的连续性，
+$\pi^L(\bm n,\bm z_s,\tilde{\bm d})$ 关于 $\bm d$ 连续；$\Omega$ 紧，故 $\pi^L(\bm n,\bm z_s,\tilde{\bm d})$ 在 $\Omega$ 上有界，所有期望都有定义。
+对任意 $\mathbb P\in\mathcal A$，记 $\mathbb P_l:=\mathbb P_{\tilde{\bm d}\mid s=l}$
+（因 $\mathbb P(s=l)=q_l>0$，条件分布有定义）。由全期望公式，
+\begin{equation}
+\mathbb E_{\mathbb P}\big[\pi^L(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}\mathbb P(s=l)\,\mathbb E_{\mathbb P_l}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))]
+=\sum_{l\in S}q_l\,\mathbb E_{\mathbb P_l}[\pi^L(\bm n,\bm z_s,\tilde{\bm d})].
+\label{eq:total-expectation-L}
+\end{equation}
+反之，对任意 $(\mathbb P_l)_{l\in S}\in\prod_{l\in S}\mathcal A_l$，
+$\mathbb P:=\sum_{l\in S}q_l\,\mathbb P_l\otimes\delta_l$ 属于 $\mathcal A$
+（$\delta_l$ 为 $S$ 上集中于 $l$ 的 Dirac 测度）。
+所以 $\mathbb P\mapsto(\mathbb P_l)_{l\in S}$ 是 $\mathcal A$ 到 $\prod_{l}\mathcal A_l$ 的双射：
+$\mathcal A$ 固定了 $\mathbb P(s=l)$，且不同 date type 的条件分布之间没有任何耦合约束。
+\eqref{eq:total-expectation-L} 右端的第 $l$ 项只依赖 $\mathbb P_l$，
+因此下确界可以逐项取：
+\begin{equation}
+\inf_{\mathbb P\in\mathcal A}\mathbb E_{\mathbb P}\big[\pi^L(\bm n,\bm z_s,\tilde{\bm d})\big]
+=\sum_{l\in S}q_l\inf_{\mathbb P_l\in\mathcal A_l}\mathbb E_{\mathbb P_l}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))].
+\label{eq:split-by-type-L}
+\end{equation}
+下面固定 $l\in S$，处理 \eqref{eq:split-by-type-L} 中的内层问题。
+
+\textbf{第 2 步：$W_\infty$ 球的耦合刻画。}
+回忆 type-$\infty$ Wasserstein 距离的定义：
+\[
+W_\infty(\mathbb P_l,\hat{\mathbb P}_{l,\Omega})
+=\inf\Big\{\Pi\text{-}\operatorname*{ess\,sup}\|\bm d-\bm d'\|_\infty:\ 
+\Pi\in\mathcal P(\Omega\times\Omega)\ \text{的两个边缘分布分别为}\ \mathbb P_l\ \text{与}\ \hat{\mathbb P}_{l,\Omega}\Big\},
+\]
+其中 $\Pi\text{-}\operatorname*{ess\,sup}\|\bm d-\bm d'\|_\infty:=\inf\{\phi:\Pi(\|\bm d-\bm d'\|_\infty>\phi)=0\}$。
+因为 $\Omega\times\Omega$ 是紧集，满足给定边缘分布的耦合构成的集合是弱紧的，
+这个下确界可以取到，所以
+\begin{equation}
+\mathbb P_l\in\mathcal A_l
+\iff
+\exists\,\Pi\in\mathcal P(\Omega\times\Omega)\ \text{以}\ \mathbb P_l,\hat{\mathbb P}_{l,\Omega}\ \text{为边缘分布，使}\ 
+\Pi\big(\|\bm d-\bm d'\|_\infty\le\epsilon_l\big)=1.
+\label{eq:coupling-char-L}
+\end{equation}
+（这是 Zhang et al.\ 刻画 $\mathcal A$ 时同样隐含使用的等价。）
+
+\textbf{第 3 步：沿经验分布的原子拆分（必要性）。}
+设 $\mathbb P_l\in\mathcal A_l$，取满足 \eqref{eq:coupling-char-L} 的耦合 $\Pi$。
+先假设 $\hat{\bm d}^{l,1},\ldots,\hat{\bm d}^{l,N_{l,\Omega}}$ 两两不同
+（重复样本的情形见本步末尾）。此时 $\hat{\mathbb P}_{l,\Omega}$ 在每个 $\hat{\bm d}^{l,n}$ 上的质量为 $1/N_{l,\Omega}$，
+对 Borel 集 $B\subseteq\Omega$ 定义
+\[
+\mathbb P_{ln}(B):=N_{l,\Omega}\,\Pi\big(B\times\{\hat{\bm d}^{l,n}\}\big).
+\]
+这就是给定 $\bm d'=\hat{\bm d}^{l,n}$ 时 $\bm d$ 的条件分布。由 $\Pi$ 的第二个边缘分布是 $\hat{\mathbb P}_{l,\Omega}$，
+有 $\mathbb P_{ln}(\Omega)=N_{l,\Omega}\cdot\frac1{N_{l,\Omega}}=1$，即 $\mathbb P_{ln}\in\mathcal P(\Omega)$。
+由于 $\Pi$ 的第二个边缘分布集中在这些原子上，对任意 Borel 集 $B\subseteq\Omega$，
+\begin{equation}
+\mathbb P_l(B)=\Pi(B\times\Omega)
+=\sum_{n=1}^{N_{l,\Omega}}\Pi\big(B\times\{\hat{\bm d}^{l,n}\}\big)
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}(B),
+\label{eq:mixture-L}
+\end{equation}
+即 $\mathbb P_l=\frac1{N_{l,\Omega}}\sum_{n}\mathbb P_{ln}$。
+记 $F_{ln}:=\{\bm d\in\Omega:\|\bm d-\hat{\bm d}^{l,n}\|_\infty\le\epsilon_l\}=\Lambda_l^n$，
+同样按原子拆开 \eqref{eq:coupling-char-L} 中的约束：
+\[
+1=\Pi\big(\|\bm d-\bm d'\|_\infty\le\epsilon_l\big)
+=\sum_{n=1}^{N_{l,\Omega}}\Pi\big(\Lambda_l^n\times\{\hat{\bm d}^{l,n}\}\big)
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}(\Lambda_l^n).
+\]
+每个 $\mathbb P_{ln}(\Lambda_l^n)\le1$，而它们的算术平均等于 $1$，所以必须
+$\mathbb P_{ln}(\Lambda_l^n)=1$ 对所有 $n$ 成立，即 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$。
+
+\emph{重复样本。}若若干个样本相同，则合并后的原子质量为 $k/N_{l,\Omega}$（$k$ 为重复次数），
+把该原子上的条件分布复制给这 $k$ 个编号即可。这些编号对应的局部集合 $\Lambda_l^n$ 相同，
+\eqref{eq:mixture-L} 及其后的论证不变。
+
+\textbf{第 4 步：反向混合（充分性）。}
+反之，任取 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$，$n=1,\ldots,N_{l,\Omega}$，令
+\[
+\mathbb P_l:=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln},
+\qquad
+\Pi:=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}\otimes\delta_{\hat{\bm d}^{l,n}}.
+\]
+则 $\Pi\in\mathcal P(\Omega\times\Omega)$，它的第一个边缘分布是 $\mathbb P_l$，第二个边缘分布是 $\hat{\mathbb P}_{l,\Omega}$；
+并且 $\Pi$ 的质量全部落在 $\bigcup_n\Lambda_l^n\times\{\hat{\bm d}^{l,n}\}\subseteq\{\|\bm d-\bm d'\|_\infty\le\epsilon_l\}$ 中。
+由 \eqref{eq:coupling-char-L}，$\mathbb P_l\in\mathcal A_l$。结合第 3 步，得到集合等式
+\begin{equation}
+\mathcal A_l=\Big\{\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb P_{ln}:\ 
+\mathbb P_{ln}\in\mathcal P(\Lambda_l^n),\ n=1,\ldots,N_{l,\Omega}\Big\}.
+\label{eq:ambiguity-mixture-L}
+\end{equation}
+也就是说，$\mathcal A_l$ 中的每个分布，都是把每个经验样本 $\hat{\bm d}^{l,n}$
+（权重 $1/N_{l,\Omega}$ 不变）移动到其局部集合 $\Lambda_l^n$ 内所得到的分布。
+
+\textbf{第 5 步：按样本分离，并化为点问题。}
+由 \eqref{eq:ambiguity-mixture-L} 与期望的线性性，
+\[
+\inf_{\mathbb P_l\in\mathcal A_l}\mathbb E_{\mathbb P_l}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))]
+=\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n),\ \forall n}\ 
+\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\mathbb E_{\mathbb P_{ln}}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))]
+=\frac1{N_{l,\Omega}}\sum_{n=1}^{N_{l,\Omega}}\ 
+\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)}\mathbb E_{\mathbb P_{ln}}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))].
+\]
+第二个等号成立，是因为第 $n$ 项只依赖 $\mathbb P_{ln}$，各变量的可行域是乘积结构。
+最后处理每个样本的内层问题。$\Lambda_l^n$ 非空紧，$\pi^L(\bm n,\bm z_s,\tilde{\bm d})$ 连续，所以 $\pi^L(\bm n,\bm z_s,\tilde{\bm d})$ 在 $\Lambda_l^n$ 上取到最小值。
+一方面，对任意 $\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)$ 有
+$\mathbb E_{\mathbb P_{ln}}[\pi^L(\bm n,\bm z_s,\tilde{\bm d})]\ge\min_{\bm d\in\Lambda_l^n}\pi^L(\bm n,\bm z_s,\bm d)$；
+另一方面，取最小值点处的 Dirac 分布，它属于 $\mathcal P(\Lambda_l^n)$ 且取到该下界。故
+\begin{equation}
+\inf_{\mathbb P_{ln}\in\mathcal P(\Lambda_l^n)}\mathbb E_{\mathbb P_{ln}}[\pi^L(\bm n,\bm z_s,\tilde{\bm d}))]
+=\min_{\tilde{\bm d}\in\Lambda_l^n}\pi^L(\bm n,\bm z_s,\tilde{\bm d})).
+\label{eq:dirac-L}
+\end{equation}
+
+\textbf{第 6 步：汇总。}
+把 \eqref{eq:dirac-L} 代入第 5 步，再代入 \eqref{eq:split-by-type-L}，即得
+\eqref{eq:event-sample-decomposition-L}。
+
+最后比较可行域。\eqref{model:dro-local} 与 \eqref{model:ro-local} 的约束都是 \eqref{model:local-X} 的约束，
+且这些约束只涉及 $(\bm n,m,\bm z,\bm w)$，不含 $\tilde{\bm d}$ 与分布 $\mathbb P$，
+所以可行域相同。\eqref{eq:event-sample-decomposition-L} 又说明两个问题在每个可行决策处目标值相等，
+因此二者等价。
+\end{proof}
+
+
+\section{引理~\ref{lem:profit-pieces}、\ref{lem:local-worst} 与定理~\ref{thm:reformulation} 的证明}
+\label{app:reformulation-C}
+
+\subsection{引理~\ref{lem:profit-pieces} 的证明}
+
+固定 $l\in\mathcal S$、$(\bm n,\bm z_l)$ 与 $\bm d\in\mathbb R^{|\mathcal I|}$，记 $C_{il}:=v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}$。
+证明用到两个一般事实。
+
+\textbf{(a) 乘以非负数与取最小值可交换。}对任意实数 $\xi,\varsigma$ 与 $p\ge0$，$p\min\{\xi,\varsigma\}=\min\{p\,\xi,\ p\,\varsigma\}$。
+
+\textbf{(b) 求和与最小化的交换。}设 $\varphi_i:\{0,1\}\to\mathbb R$，$i\in\mathcal I$，则
+\begin{equation}
+\sum_{i\in\mathcal I}\min_{a\in\{0,1\}}\varphi_i(a)=\min_{\bm a\in\mathcal K}\sum_{i\in\mathcal I}\varphi_i(a_i).
+\label{eq:min-sum-swap}
+\end{equation}
+对任意 $\bm a\in\mathcal K$ 有 $\varphi_i(a_i)\ge\min_{a}\varphi_i(a)$，逐项求和知右端不小于左端。
+反之，对每个 $i$ 取 $a_i^\ast\in\arg\min_{a}\varphi_i(a)$，则 $\bm a^\ast\in\mathcal K$ 且 $\sum_i\varphi_i(a_i^\ast)$ 恰等于左端，故右端不大于左端。
+
+\textbf{(c) 汇总。}由 $\pi^C$ 的定义与 (a)，
+\[
+\pi^C(\bm n,\bm z_l,\bm d)
+=\sum_{i\in\mathcal I}p\min\{d_i,C_{il}\}-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}
+=\sum_{i\in\mathcal I}\min\{p\,d_i,\ p\,C_{il}\}-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}.
+\]
+把每个 zone 的两项最小值写成对 $a_i\in\{0,1\}$ 的最小化（$a_i=0$ 取第一项，$a_i=1$ 取第二项）：
+\[
+\min\{p\,d_i,\ p\,C_{il}\}=\min_{a_i\in\{0,1\}}\big\{(1-a_i)\,p\,d_i+a_i\,p\,C_{il}\big\}.
+\]
+用 \eqref{eq:min-sum-swap} 把对各 zone 的最小化合并为对 $\bm a\in\mathcal K$ 的最小化。再由
+$\sum_{i}(1-a_i)\,p\,d_i=-\sum_i(p\,a_i-p)\,d_i=-\bm g(\bm a)^\top\bm d$，得
+\[
+\pi^C(\bm n,\bm z_l,\bm d)
+=\min_{\bm a\in\mathcal K}\Big\{-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}-\bm g(\bm a)^\top\bm d+p\sum_{i\in\mathcal I}a_iC_{il}\Big\}
+=\min_{\bm a\in\mathcal K}\phi_{\bm a,l}(\bm n,\bm z_l,\bm d).
+\]
+$\hfill\square$
+
+\subsection{引理~\ref{lem:local-worst} 的证明}
+
+\textbf{最大值存在。}$\Omega=\mathcal E\cap\mathbb R_+^{|\mathcal I|}$，而 $\tilde\Sigma\succ0$ 使椭球 $\mathcal E$ 为紧集，故 $\Omega$ 为紧集。
+$\Lambda_l^t$ 是 $\Omega$ 与闭盒的交集，故是紧集；又 $\hat{\bm d}^t\in\Omega$ 且 $\epsilon_l\ge0$，故 $\hat{\bm d}^t\in\Lambda_l^t$，$\Lambda_l^t$ 非空。
+函数 $\bm d\mapsto\bm g(\bm a)^\top\bm d$ 连续，由 Weierstrass 定理，它在 $\Lambda_l^t$ 上取到有限的最大值。
+
+\textbf{式 \eqref{eq:worst-profit-pieces}。}固定 $(\bm n,\bm z_l)$，记
+\[
+K_l(\bm n,\bm z_l;\bm a):=-\sum_{i\in\mathcal I}\sum_{j\in\mathcal J}t_{ij}z_{ijl}
++p\sum_{i\in\mathcal I}a_i\Big(v^{f}n_i+v^{m}\sum_{j\in\mathcal J}z_{ijl}\Big)
+\]
+（仅为本证明的缩写）。由 \eqref{eq:affine-piece}，$\phi_{\bm a,l}(\bm n,\bm z_l,\bm d)=K_l(\bm n,\bm z_l;\bm a)-\bm g(\bm a)^\top\bm d$。
+对固定的 $\bm a$，关于 $\bm d\in\Lambda_l^t$ 取最小值并利用 $\min(-f)=-\max f$，得
+$\min_{\bm d\in\Lambda_l^t}\phi_{\bm a,l}=K_l(\bm n,\bm z_l;\bm a)-h_{lt}(\bm a)$。
+由引理~\ref{lem:profit-pieces}，
+\[
+\min_{\bm d\in\Lambda_l^t}\pi^C(\bm n,\bm z_l,\bm d)
+=\min_{\bm d\in\Lambda_l^t}\min_{\bm a\in\mathcal K}\phi_{\bm a,l}(\bm n,\bm z_l,\bm d)
+=\min_{\bm a\in\mathcal K}\min_{\bm d\in\Lambda_l^t}\phi_{\bm a,l}(\bm n,\bm z_l,\bm d)
+=\min_{\bm a\in\mathcal K}\big\{K_l(\bm n,\bm z_l;\bm a)-h_{lt}(\bm a)\big\}.
+\]
+第二个等号是两个下确界的交换，对任何函数都成立，不需要凸性或极小极大定理。
+左端的最小值存在，因为 $\pi^C(\bm n,\bm z_l,\cdot)$ 连续而 $\Lambda_l^t$ 非空紧；右端是有限个实数的最小值。
+$\hfill\square$
+
+\subsection{定理~\ref{thm:reformulation} 的证明}
+
+记 \eqref{model:ro} 与 \eqref{model:finite-milp} 的目标函数分别为
+\begin{align*}
+\Theta^{\mathrm{RO}}(\bm x,\bm y,\bm m,\bm n,\bm z)
+&:=-\sum_{j\in\mathcal J}f_jx_j-c^m\sum_{j\in\mathcal J}m_j-c^f\sum_{i\in\mathcal I}n_i
++\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\underline\pi_{lt},\\
+\Theta^{\mathrm{MILP}}(\bm x,\bm y,\bm m,\bm n,\bm z,\bm\eta)
+&:=-\sum_{j\in\mathcal J}f_jx_j-c^m\sum_{j\in\mathcal J}m_j-c^f\sum_{i\in\mathcal I}n_i
++\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\eta_{lt},
+\end{align*}
+其中 $\underline\pi_{lt}:=\min_{\bm d\in\Lambda_l^t}\pi^C(\bm n,\bm z_l,\bm d)$。
+
+\textbf{第 1 步：$\mathcal X$ 非空有限。}
+$(\bm x,\bm y,\bm m,\bm n,\bm z)=\bm 0$ 满足 \eqref{model:sp} 的全部约束，故 $\mathcal X\neq\varnothing$。
+对任一可行决策，$x_j,y_{ij}\in\{0,1\}$，$0\le m_j\le M_j^m$，$0\le n_i\le\bar n_i$；
+又 $z_{ijl}\in\mathbb Z_+$ 且 $z_{ijl}\le\sum_{i'}z_{i'jl}\le m_j\le M_j^m$。
+所有变量都在有限范围内取整数值，故 $\mathcal X$ 有限。
+
+\textbf{第 2 步：(i)。}固定 $(\bm x,\bm y,\bm m,\bm n,\bm z)\in\mathcal X$。\eqref{model:finite-milp} 中关于 $\bm\eta$ 的约束对不同的 $(l,t)$ 互不相交，故逐个 $(l,t)$ 考察。
+对固定的 $(l,t)$，$2^{|\mathcal I|}$ 条不等式同时成立，当且仅当 $\eta_{lt}\le\min_{\bm a\in\mathcal K}\{K_l(\bm n,\bm z_l;\bm a)-h_{lt}(\bm a)\}$，
+由引理~\ref{lem:local-worst}，这个最小值等于 $\underline\pi_{lt}$。
+因此 $\bm\eta$ 的可行集为 $\prod_{l,t}(-\infty,\underline\pi_{lt}]\neq\varnothing$。
+固定该决策后，
+\[
+\Theta^{\mathrm{MILP}}-\Theta^{\mathrm{RO}}
+=\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}(\eta_{lt}-\underline\pi_{lt})\le0,
+\]
+由于 $q_l/N_{l,\Omega}>0$，等号成立当且仅当所有 $(l,t)$ 都有 $\eta_{lt}=\underline\pi_{lt}$。
+该取值属于可行集，故最大值可取到，且等于 $\Theta^{\mathrm{RO}}$。
+
+\textbf{第 3 步：(ii)。}$\mathcal X$ 非空有限，故 $\Theta^{\mathrm{RO}}$ 在 $\mathcal X$ 上取到最大值，记为 $V$，\eqref{model:ro} 有最优解。
+由命题~\ref{prop:dro-ro}，\eqref{model:dro} 与 \eqref{model:ro} 的可行域相同、目标值逐点相等，
+故 \eqref{model:dro} 也有最优解，最优值为 $V$，且两者的最优决策集合相同。
+对 \eqref{model:finite-milp} 的任一可行点，由第 2 步，
+\begin{equation}
+\Theta^{\mathrm{MILP}}(\bm x,\bm y,\bm m,\bm n,\bm z,\bm\eta)\le\Theta^{\mathrm{RO}}(\bm x,\bm y,\bm m,\bm n,\bm z)\le V.
+\label{eq:chain}
+\end{equation}
+取 \eqref{model:ro} 的一个最优决策并令 $\eta_{lt}=\underline\pi_{lt}$，由第 2 步它是 \eqref{model:finite-milp} 的可行点且目标值为 $V$。
+故 \eqref{model:finite-milp} 的最优值存在且等于 $V$。
+
+\textbf{第 4 步：(iii)。}
+``$\Rightarrow$''：设 $(\bm x^\ast,\bm y^\ast,\bm m^\ast,\bm n^\ast,\bm z^\ast)$ 是 \eqref{model:dro} 的最优决策，由第 3 步它也是 \eqref{model:ro} 的最优决策，$\Theta^{\mathrm{RO}}=V$。
+取 $\eta_{lt}^\ast=\underline\pi_{lt}$，则由第 2 步 $(\bm x^\ast,\ldots,\bm z^\ast,\bm\eta^\ast)$ 可行且目标值为 $V$，故是 \eqref{model:finite-milp} 的最优解。
+``$\Leftarrow$''：设 $(\bm x^\ast,\ldots,\bm z^\ast,\bm\eta^\ast)$ 是 \eqref{model:finite-milp} 的最优解，目标值为 $V$。
+在 \eqref{eq:chain} 中两个不等号都取等号：第二个给出 $(\bm x^\ast,\ldots,\bm z^\ast)$ 是 \eqref{model:ro} 的最优决策，从而是 \eqref{model:dro} 的最优决策；
+第一个由第 2 步的取等条件给出 $\eta_{lt}^\ast=\underline\pi_{lt}$，即 $\bm\eta^\ast$ 唯一确定。
+$\hfill\square$
+
+\section{引理~\ref{lem:profit-pieces-L}、\ref{lem:local-worst-L} 与定理~\ref{thm:reformulation-L} 的证明}
+\label{app:reformulation-D}
+
+\subsection{引理~\ref{lem:profit-pieces-L} 的证明}
+
+固定 $l\in\mathcal S$、$(\bm n,\bm z_l)$ 与 $\bm d$，记 $A_i:=v^{f}n_i\ge0$，$B_i:=v^{m}z_{il}\ge0$。
+由 \eqref{eq:local-profit-compact}（$b=0$），
+\[
+\pi^L(\bm n,\bm z_l,\bm d)=\sum_{i\in\mathcal I}\Big[p\,d_i-g(d_i-A_i)^+-(p-g)(d_i-A_i-B_i)^+\Big].
+\]
+
+\textbf{第 1 步：逐 zone 的三段表示。}记三条直线
+$L_0:=p\,d_i$，$L_1:=(p-g)d_i+gA_i$，$L_2:=pA_i+(p-g)B_i$。直接计算得
+\[
+L_0-L_1=g\,(d_i-A_i),\qquad
+L_1-L_2=(p-g)\,(d_i-A_i-B_i),\qquad
+L_0-L_2=p\,(d_i-A_i-B_i)+gB_i.
+\]
+按 $d_i$ 的位置分三种情形，并使用 $g\ge0$，$p-g\ge0$，$B_i\ge0$：
+\begin{itemize}
+\item $d_i\le A_i$：zone 项等于 $p\,d_i=L_0$。$L_0-L_1\le0$；又 $L_0-L_2\le-pB_i+gB_i=-(p-g)B_i\le0$。故 $L_0$ 是三者中的最小者。
+\item $A_i\le d_i\le A_i+B_i$：zone 项等于 $p\,d_i-g(d_i-A_i)=L_1$。$L_0-L_1\ge0$，$L_1-L_2\le0$。故 $L_1$ 是最小者。
+\item $d_i\ge A_i+B_i$：zone 项等于 $p\,d_i-g(d_i-A_i)-(p-g)(d_i-A_i-B_i)=L_2$。$L_1-L_2\ge0$；$L_0-L_2\ge0$。故 $L_2$ 是最小者。
+\end{itemize}
+三种情形覆盖全体实数，所以 zone 项等于 $\min\{L_0,L_1,L_2\}$，即 \eqref{eq:three-piece-zone-L} 成立。
+
+\textbf{第 2 步：合并为对 pattern 的最小化。}与引理~\ref{lem:profit-pieces} 证明中的 (b) 完全相同的论证对 $\{0,1,2\}$ 成立：
+设 $\varphi_i:\{0,1,2\}\to\mathbb R$，则 $\sum_i\min_{\alpha\in\{0,1,2\}}\varphi_i(\alpha)=\min_{\bm\alpha\in\mathcal K^L}\sum_i\varphi_i(\alpha_i)$。
+把 $\alpha_i=0,1,2$ 依次对应 $L_0,L_1,L_2$，各项的斜率依次为 $p,\ p-g,\ 0$，即 $-u_i(\bm\alpha)$，截距之和为 $\beta_{\bm\alpha l}(\bm n,\bm z_l)$，所以
+\[
+\pi^L(\bm n,\bm z_l,\bm d)=\min_{\bm\alpha\in\mathcal K^L}\Big\{\beta_{\bm\alpha l}(\bm n,\bm z_l)-\bm u(\bm\alpha)^\top\bm d\Big\}
+=\min_{\bm\alpha\in\mathcal K^L}\phi^L_{\bm\alpha,l}(\bm n,\bm z_l,\bm d).
+\qquad\square
+\]
+
+\subsection{引理~\ref{lem:local-worst-L} 的证明}
+
+\textbf{最大值存在。}$\Lambda_l^t$ 非空紧（见引理~\ref{lem:local-worst} 的证明），$\bm d\mapsto\bm u(\bm\alpha)^\top\bm d$ 连续，由 Weierstrass 定理得最大值存在且有限。
+
+\textbf{式 \eqref{eq:worst-profit-pieces-L}。}对固定的 $\bm\alpha$，$\phi^L_{\bm\alpha,l}$ 等于与 $\bm d$ 无关的 $\beta_{\bm\alpha l}$ 减去 $\bm u(\bm\alpha)^\top\bm d$，
+关于 $\bm d\in\Lambda_l^t$ 取最小值并利用 $\min(-f)=-\max f$，得 $\min_{\bm d\in\Lambda_l^t}\phi^L_{\bm\alpha,l}=\beta_{\bm\alpha l}-h^L_{lt}(\bm\alpha)$。
+由引理~\ref{lem:profit-pieces-L} 并交换两个最小化，
+\[
+\min_{\bm d\in\Lambda_l^t}\pi^L
+=\min_{\bm d\in\Lambda_l^t}\min_{\bm\alpha\in\mathcal K^L}\phi^L_{\bm\alpha,l}
+=\min_{\bm\alpha\in\mathcal K^L}\min_{\bm d\in\Lambda_l^t}\phi^L_{\bm\alpha,l}
+=\min_{\bm\alpha\in\mathcal K^L}\big\{\beta_{\bm\alpha l}-h^L_{lt}(\bm\alpha)\big\}.
+\]
+交换对任何函数都成立。左端的最小值存在，因为 $\pi^L(\bm n,\bm z_l,\cdot)$ 连续而 $\Lambda_l^t$ 非空紧。
+$\hfill\square$
+
+\subsection{定理~\ref{thm:reformulation-L} 的证明}
+
+记 $\underline\pi^L_{lt}:=\min_{\bm d\in\Lambda_l^t}\pi^L(\bm n,\bm z_l,\bm d)$，并记 \eqref{model:ro-local} 与 \eqref{model:finite-milp-L} 的目标函数分别为
+\begin{align*}
+\Theta^{\mathrm{RO\text{-}L}}(\bm n,m,\bm z,\bm w)
+&:=-c^f\sum_{i\in\mathcal I}n_i-c^m m-R(\bm w)+\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\underline\pi^L_{lt},\\
+\Theta^{\mathrm{MILP\text{-}L}}(\bm n,m,\bm z,\bm w,\bm\eta)
+&:=-c^f\sum_{i\in\mathcal I}n_i-c^m m-R(\bm w)+\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\eta_{lt}.
+\end{align*}
+
+\textbf{第 1 步：$\mathcal X^L$ 非空有限。}
+$(\bm n,m,\bm z,\bm w)=\bm 0$ 满足 \eqref{model:local-X} 的全部约束（此时 $\sum_iz_{il}=m=0$，流平衡两端均为 $0$），故 $\mathcal X^L\ne\varnothing$。
+对任一可行决策，$0\le n_i\le\bar n_i$，$0\le m\le\bar m$；
+又 $z_{il}\ge0$ 且 $\sum_iz_{il}=m$，故 $0\le z_{il}\le\bar m$；
+再由流平衡 $0\le w_{ii'kl}\le\sum_{i'}w_{ii'kl}=z_{ik}\le\bar m$。
+所有变量都在有限范围内取整数值，故 $\mathcal X^L$ 有限。
+
+\textbf{第 2 步：(i)。}固定 $(\bm n,m,\bm z,\bm w)\in\mathcal X^L$。
+\eqref{model:finite-milp-L} 中关于 $\bm\eta$ 的约束对不同的 $(l,t)$ 互不相交。
+对固定的 $(l,t)$，$3^{|\mathcal I|}$ 条不等式同时成立，当且仅当 $\eta_{lt}\le\min_{\bm\alpha}\{\beta_{\bm\alpha l}-h^L_{lt}(\bm\alpha)\}$，
+由引理~\ref{lem:local-worst-L}，这个最小值等于 $\underline\pi^L_{lt}$。
+所以 $\bm\eta$ 的可行集是 $\prod_{l,t}(-\infty,\underline\pi^L_{lt}]\ne\varnothing$。
+两个目标函数中的 $-c^f\sum_in_i-c^mm-R(\bm w)$ 完全相同，因此
+\[
+\Theta^{\mathrm{MILP\text{-}L}}-\Theta^{\mathrm{RO\text{-}L}}
+=\sum_{l\in\mathcal S}\frac{q_l}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}(\eta_{lt}-\underline\pi^L_{lt})\le0,
+\]
+由于 $q_l/N_{l,\Omega}>0$，等号成立当且仅当所有 $(l,t)$ 都有 $\eta_{lt}=\underline\pi^L_{lt}$。该取值属于可行集，故最大值可取到，且等于 $\Theta^{\mathrm{RO\text{-}L}}$。
+
+\textbf{第 3 步：(ii)。}$\mathcal X^L$ 非空有限，故 $\Theta^{\mathrm{RO\text{-}L}}$ 在其上取到最大值，记为 $V$，\eqref{model:ro-local} 有最优解。
+由命题~\ref{prop:dro-ro-L}，\eqref{model:dro-local} 与 \eqref{model:ro-local} 可行域相同、目标值逐点相等，故 \eqref{model:dro-local} 也有最优解，最优值为 $V$，两者的最优决策集合相同。
+对 \eqref{model:finite-milp-L} 的任一可行点，由第 2 步，
+\begin{equation}
+\Theta^{\mathrm{MILP\text{-}L}}(\bm n,m,\bm z,\bm w,\bm\eta)\le\Theta^{\mathrm{RO\text{-}L}}(\bm n,m,\bm z,\bm w)\le V.
+\label{eq:chain-L}
+\end{equation}
+取 \eqref{model:ro-local} 的一个最优决策并令 $\eta_{lt}=\underline\pi^L_{lt}$，由第 2 步它是 \eqref{model:finite-milp-L} 的可行点且目标值为 $V$。故 \eqref{model:finite-milp-L} 的最优值存在且等于 $V$。
+
+\textbf{第 4 步：(iii)。}
+``$\Rightarrow$''：设 $(\bm n^\ast,m^\ast,\bm z^\ast,\bm w^\ast)$ 是 \eqref{model:dro-local} 的最优决策，则它也是 \eqref{model:ro-local} 的最优决策，$\Theta^{\mathrm{RO\text{-}L}}=V$。
+取 $\eta^\ast_{lt}=\underline\pi^L_{lt}$，由第 2 步它是 \eqref{model:finite-milp-L} 的可行点且目标值为 $V$，故为最优解。
+``$\Leftarrow$''：设 $(\bm n^\ast,m^\ast,\bm z^\ast,\bm w^\ast,\bm\eta^\ast)$ 是 \eqref{model:finite-milp-L} 的最优解，目标值为 $V$。
+\eqref{eq:chain-L} 中两个不等号都取等号：第二个给出 $(\bm n^\ast,m^\ast,\bm z^\ast,\bm w^\ast)$ 是 \eqref{model:ro-local} 的最优决策，从而是 \eqref{model:dro-local} 的最优决策；
+第一个由第 2 步的取等条件给出 $\eta^\ast_{lt}=\underline\pi^L_{lt}$，即 $\bm\eta^\ast$ 唯一确定。
+$\hfill\square$

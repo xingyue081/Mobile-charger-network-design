@@ -1,0 +1,138 @@
+% !TEX root = ../mobile_charger_model.tex
+\section{Introduction}
+
+% ===== 目标结构（只是注释，英文正文尚未改）=====
+% 现稿先把问题收成「只有枢纽的联合规划」，再用深圳的图重讲一遍动机。
+% 模型现稿是两种补能方式。下面按引言应有的顺序排列；贡献列表先不单列。
+%
+% 1. 背景因果链
+%    要完成的事：固定桩规划成为一个具体困难。
+%    现有材料：电动车普及、需求时空不均衡、固定桩位置和容量难改、高峰随日期类型移动、
+%    只靠固定桩就要在多个高峰分区预留容量。
+%    模型注释里可补：充完电继续占桩，所以用 v^f 表示固定桩的有效日服务能力；v^m 是移动充电车本身的电量上限。
+%    这一格停在痛点：固定容量搬不走，占桩又吃掉一部分有效电量。
+%    不要停在「如何设计能适应波动的基础设施」。
+%
+% 2. 实际做法
+%    要完成的事：说明经营者已经在用移动充电车，而不是只提出一个设想。
+%    回答：固定桩既搬不走又被占着，实际在用什么。
+%    现有材料：有的经营者建集中枢纽，用完回枢纽补能；有的不建枢纽，在当天服务的分区就地补能。
+%    现稿第 2 段只写了枢纽。深圳的两张图不属于这一格。
+%
+% 3. 范围：两种做法放在一起比
+%    要完成的事：比较维度是什么，什么留在研究外。两种都进模型，不是二选一。
+%    回答：两种都存在，论文研究哪一种。
+%    已有维度：在哪里补能，以及是否保有枢纽。
+%    集中补能：枢纽是补能点和发车点，当天返回，付往返运输成本。
+%    就地补能：没有枢纽可停闲置车辆；每种日期类型都把车派出去；固定桩先服务，移动充电车只覆盖剩余需求；
+%    就地买电多一块单位成本 g；日期类型切换时在分区间重新部署。
+%    TODO: 除了集中枢纽和就地补能，论文明确不写哪一种移动充电方式。请写比较维度和被排除的做法。
+%
+% 4. 转折
+%    要完成的事：先写价值，再写挡住价值的成本。
+%    回答：移动容量可以少建固定桩，什么会把这个好处吃掉。
+%    价值：同一批车在不同分区、不同日期之间调配，不必为每个局部高峰各建一套固定桩。
+%    成本：早晨只能看到日期类型，需求当天逐渐积累，日终才知道，派遣不能等需求实现。
+%    运输要时间，日内不追踪每台车的电量；当天充当补充固定桩，电量用完就停着，夜间低电价补能，次日视为满电。
+%    因此拿掉的是日内补能和日内电量轨迹。
+%    两种做法各自的成本：枢纽开设与每日往返，或就地补能的电价差与日期类型切换时的重新部署。
+%    现稿第 3 段把转折写成「出现了联合规划问题」，那是题目，不是这笔成本。
+%
+% 5. 机制
+%    要完成的事：每个障碍对应一种做法，并留下仍要决定的量。
+%    固定桩搬不走、又被占桩降低有效电量 → 移动充电车提供可调配的日服务能力。仍决定固定桩数量和车队规模。
+%    高峰随日期类型搬家，早晨还不知道需求 → 只按已看到的日期类型派遣。仍决定每种日期类型派到哪里。
+%    集中补能把闲置车辆放在枢纽，按日期类型派出并当天返回。
+%    就地补能没有这个停放点，日期类型一变就要搬车，并且只在移动充电车实际服务的电量上支付 g。
+%    TODO: 集中补能里二者进同一个容量池；就地补能里固定桩优先、移动充电车只补剩余。
+%    「complement」不能同时概括这两种关系。请写明各模式下是替代、互补，还是两种关系不同。
+%
+% 6. 决策（先不出现分布鲁棒或不确定集）
+%    要完成的事：谁决定什么，优化什么，什么不确定，什么不在决策里。
+%    决策者是 operator。模型正文里的 government 与这里不是同一个称呼，后文要统一成 operator。
+%    集中补能：开哪些枢纽、分区归哪个枢纽、每个枢纽多少台、每个分区多少固定桩、看到日期类型后从枢纽派多少台。
+%    没分到枢纽的分区只靠固定桩。
+%    就地补能：每个分区的固定桩、车队总数、每种日期类型下各分区的台数、日期类型切换时怎样调动。
+%    每种日期类型都必须把全部车辆派出去。
+%    目标：日尺度利润。投资按预期寿命摊成日等价成本，因为样本按日采集，才能和每天的运营收益比较。
+%    收入只来自被服务的每千瓦时。
+%    不确定的是分区日充电量和日期类型。日期类型在一天开始时已看到；日充电量当天结束才知道。
+%    边界内：按日重复的分区容量规划。边界外（已写明）：日内电量监控、日内再补能、日内再调度。
+%    p 和由占用形成的有效容量是给定的数。
+%    TODO: 除了日内电量和日内再调度，还有哪些明确不放进决策的活动。请只写确定排除的那些。
+%
+% 7. 经验动机
+%    要完成的事：用深圳的两张图说明不能所有日期共用一套派车。
+%    回答：为什么早晨必须按日期类型派车。
+%    fig:shenzhen_hotspot：少数分区需求远高于其他分区。
+%    fig:shenzhen_shift：周末、假日相对工作日的差异在空间上方向不一致。
+%    这两张图要放在决策之后。它们说明日期类型重要，不说明为什么建两种补能方式，也不说明用哪一种不确定集。
+%
+% 8. 从运营特征到现成工具
+%    要完成的事：只解释现有工具为什么能表示已经写出的特征。不写求解方法。
+%    回答：分布未知、假日样本很少时，怎样对待这个分布。
+%    现稿特征：联合分布未知；假日样本少，单独估计协方差会奇异；各日期类型共用支撑表示空间相关；
+%    需求水平的差别留在各自的条件分布里；假日半径可以更大。
+%    把所有历史日合成一个经验分布，会抹掉图里按日期类型反向变化的高峰。
+%    工具是分布鲁棒优化，最大化最坏情况下的期望利润。模型正文的框架是 Zhang et al. (2026)。
+%    半径取 0 时退回样本平均近似。
+%    上下文派遣留在第 4、5 格，不写进这一格。
+%    TODO: 贡献 2 写的是 Chen (2020) 的 event-wise ambiguity set，模型现稿引用 Zhang et al. (2026)。
+%    请写明二者在本文中的关系。若引言跟随现稿，Chen 这句删去。不要写成本文提出了新的优化方法。
+%
+% 9. 问题，然后发现
+%    问题：经营者在两种已有的补能方式下，如何同时决定固定桩、移动车队和看到日期类型后的派车，
+%    以服务随日期类型变化、早晨尚不知道的分区日需求。
+%    发现这一格是空的。sec_numerical.tex 和 sec_conclusion.tex 只有节标题。
+%    TODO: 贡献 3 的两句（上下文派遣的收益随日期类型造成的空间异质性增大；移动充电车替代一部分固定桩）
+%    若仍是现行模型的结果，请指出写在哪里以及成立条件。若来自旧模型，引言里先不要预告。
+%
+% 10. 贡献列表先不写。发现还空着时，列表会把方法和旧结果写成贡献。
+% 不加后文路线图。
+% ===== 目标结构结束 =====
+
+% 现稿第 1 段 → 目标第 1 格。末句改停在固定桩的痛点，不要收成基础设施设计这个题目。
+The rapid adoption of electric vehicles (EVs) has significantly increased the pressure to build urban public charging infrastructure \citep{GlobalEVOutlook2025}. This pressure comes not only from the growth in total charging demand but also from significant spatiotemporal heterogeneity in charging demand. Traditional charging network planning mainly relies on fixed charging infrastructure, usually organized as fixed charging stations (FCSs), to provide charging service. However, once fixed charging infrastructure is constructed, its spatial location and capacity are very difficult to adjust. Meanwhile, urban charging demand is often unevenly distributed across different zones. Certain areas may experience localized demand peaks on specific dates or during specific time periods. The intensity and locations of these peaks can shift dynamically due to varying travel patterns, date types, and urban operational states \citep{liSpatiotemporalChargingPatterns2025,yuModelingElectricVehicle2025}. If operators rely solely on fixed chargers to accommodate these fluctuations, they must proactively allocate sufficient capacity in multiple potential hotspot areas. This approach can easily lead to high investment costs, infrastructure redundancy, and low average utilization rates \citep{afsharMobileChargingStations2021,heCoordinatedPlanningFixed2023,pengCoordinateFixedMobile2026}. Therefore, the critical issue in urban charging network planning is not merely determining the optimal siting and sizing of charging stations. Rather, it is how to design a charging infrastructure that can effectively accommodate fluctuating demand peaks.
+
+% 现稿第 2 段 → 拆开。少建固定桩的价值归目标第 4 格；「只研究停在枢纽里的移动充电车」与现稿模型不符，枢纽只是目标第 2、3 格里的一种做法。
+Fixed chargers have limited ability to accommodate localized demand peaks. In this context, mobile chargers offer flexible charging service that can be shared across different regions \citep{zhangMobileChargingNovel2020, afsharMobileChargingStations2021}. While mobile charging stations (MCSs) are often used in the literature to broadly refer to movable charging resources, this paper specifically focuses on mobile chargers as deployable units that are stored at mobile charging hubs and dispatched to demand zones. Unlike fixed chargers, mobile chargers can be dynamically dispatched to areas with high charging demand. They provide flexible supplementary capacity to mitigate localized surges. This means that operators do not need to install a large number of fixed chargers in every region in advance only to cover all potential demand peaks. Instead, they can reallocate charging service capacity across different zones and dates through mobile chargers. This approach helps reduce the need for excessive deployment of fixed chargers, especially in areas where site and grid constraints limit constructing dense charging facilities.
+
+% 现稿第 3 段 → 目标第 6 格，但要挪到两种补能方式和转折之后，并补上就地补能的决策。这里提前宣布了论文，而且只剩枢纽。「complement」见目标第 5 格的 TODO。
+However, mobile chargers are not simple substitutes for fixed chargers but flexible complements to them, which introduces new joint planning problems. Specifically, operators must simultaneously consider the number of fixed chargers installed in each zone, the locations of mobile charging hubs, and the number of mobile chargers deployed at these hubs. They also need to decide how to dispatch these mobile chargers to mitigate demand surges. Therefore, this paper studies the coordinated planning of fixed chargers and mobile chargers to reduce excessive deployment of fixed chargers and accommodate uncertain charging demand.
+
+% 现稿这一段加上下面两张图 → 目标第 7 格，放到决策之后。日期类型的事实可留下；它现在放在决策宣布之前，读者还不知道这些图要迫使哪一个决定。
+The key to this joint planning problem is not merely that charging demand is stochastic. Instead, mobile chargers can create value only when operators capture the changing patterns of demand peaks and adjust dispatching decisions accordingly. For example, workdays, weekends, and holidays are often associate with distinct travel activities and charging behaviors. Consequently, high-demand areas may exhibit systematic spatial differences across date types. An analysis based on the UrbanEV data in Shenzhen also supports this observation \citep{liUrbanEVOpenBenchmark2025}. Figures \ref{fig:shenzhen_hotspot} and \ref{fig:shenzhen_shift} show strong spatial heterogeneity and date-type-dependent variation in urban charging demand in Shenzhen, respectively. Figure \ref{fig:shenzhen_hotspot} shows that charging demand is highly uneven across zones, with a small number of zones accounting for much higher demand than others. Figure \ref{fig:shenzhen_shift} compares weekend and holiday demand against workday demand and shows that the differences vary substantially across space. Some zones experience higher demand under non-workday date types, while others experience lower demand.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{11_polygon_date_type_hotspots.eps}
+    \caption{Spatial heterogeneity of urban charging demand in Shenzhen}
+    \label{fig:shenzhen_hotspot}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=1.0\textwidth]{12_polygon_hotspot_shift_magnitude.eps}
+    \caption{Date-type-dependent shifts in urban charging demand in Shenzhen}
+    \label{fig:shenzhen_shift}
+\end{figure}
+
+% 现稿这一段 → 拆开。按日期类型派遣归目标第 4、5 格；「不要把样本混成一个分布」归目标第 8 格。不要在决策写完之前把这两点称为 modeling choices。
+Pooling all historical demand samples in the planning phase may obscure the conditional differences in charging demand patterns across date types. Moreover, even when such differences are captured in the uncertainty model, a static dispatch policy may limit the ability of mobile chargers to respond to shifting demand hotspots. These observations suggest that the value of mobile chargers depends on two related modeling choices. First, planners should use observable covariates, such as date type in this paper, to characterize systematic demand variations. Second, the dispatch policy should be allowed to adapt to the observed covariate before demand is realized.
+
+% 现稿这一句 → 目标第 6 格的决策，和第 3 段重复，而且仍然只有枢纽。决策者用 operator，与你在模型里的注释一致。
+This paper studies how an urban charging service operator should jointly decide where to open mobile charging hubs, how many mobile chargers to deploy, how many fixed chargers to install in each zone, and how to dispatch mobile chargers after observing the date type, so as to serve date-type-dependent charging demand under uncertainty.
+
+% 现稿贡献列表 → 先不按贡献来写。见目标结构末尾：第 10 格先空着。
+% 第 1 条里的替代与互补，对应目标第 5 格的 TODO。
+% 第 2 条的 Chen (2020) event-wise ambiguity set，对应目标第 8 格的 TODO；模型现稿写的是 Zhang et al. (2026)。
+% 第 3 条的模拟和案例结论，对应目标第 9 格的 TODO；数值实验和结论两节目前只有标题。
+The main contributions of this study are as follows:
+\begin{enumerate}
+\item This paper integrates mobile chargers into long-term charging network planning as flexible capacity. At the planning stage, the model jointly considers the deployment of fixed chargers and the future operational use of mobile chargers. This design enables the model to capture the substitutability and complementarity between fixed chargers and mobile chargers, especially when mobile chargers can be reallocated across zones under varying demand conditions.
+
+\item This paper incorporates an observable covariate, specifically date type, into a distributionally robust charging network planning framework. Instead of pooling all historical demand samples into a single uncertainty model, we construct event-wise ambiguity sets proposed by \cite{chenRobustStochasticOptimization2020} according to workdays, weekends, and holidays. The model further allows mobile charger dispatch decisions to be adjusted after the date type is observed but before actual demand is realized.
+
+\item This paper evaluates the proposed framework through a simulation experiment and a case study based on the UrbanEV dataset. The simulation experiment indicates that the benefit of the contextual dispatch policy increases when charging demand indicates stronger spatial heterogeneity driven by date type. The case study indicates that mobile chargers can replace some fixed chargers by serving as shared flexible charging resources across zones, thereby reducing the need to build fixed chargers separately for each local demand peak.
+\end{enumerate}
+

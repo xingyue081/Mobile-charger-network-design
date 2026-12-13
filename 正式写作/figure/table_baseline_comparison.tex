@@ -1,0 +1,17 @@
+% Investment = c^f * fixed chargers + c^m * mobile chargers + 180 * opened hubs.
+% Profit = unweighted mean daily net profit on 2023-01-01..2023-02-28.
+% Each test day uses the saved plan of that day's date type and that day's daily_volume.
+\begin{table}[htbp]
+\centering
+\caption{Main results of the three operations}
+\label{tab:baseline-comparison}
+\begin{tabular}{lrrrr}
+\toprule
+Operation & Fixed chargers & Mobile chargers & Investment & Profit \\
+\midrule
+Fixed-charger-only & 260 & 0 & 37{,}700 & 37{,}831.53 \\
+Charge-centrally & 234 & 18 & 37{,}800 & 37{,}667.10 \\
+Charge-locally & 243 & 11 & 37{,}490 & 37{,}779.17 \\
+\bottomrule
+\end{tabular}
+\end{table}

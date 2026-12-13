@@ -1,0 +1,252 @@
+% !TEX root = ../mobile_charger_model.tex
+\section{Model}
+
+Consider an urban area where a single operator provides charging services for electric vehicles via fixed chargers and mobile chargers. The area is divided into several zones, denoted by \(i \in \mathcal I\). Fixed chargers provide continuous service to their respective zones, whilst mobile chargers can be redeployed on a daily basis, thereby supplementing charging capacity across the zones on different date types. The daily supply capacity of a fixed charger depends on its charging power and the number of hours per day it is available for charging. Furthermore, we can characterise the scenario where an electric vehicle remains at a charging station after being fully charged, even if other vehicles are queuing, they must wait until a charger becomes available before charging services can resume. We use the daily effective service capacity \(v^f\) (kWh/day) of each charger to quantify the impact of all these factors on available supply capacity, rather than through detailed modelling, as we focus on the entire charging network design.
+
+The operator schedules all mobile chargers to charge simultaneously during the night when electricity prices are lower. We also assume that the available night-time charging time and charging capacity are sufficient to fully charge the mobile chargers before the start of the next day’s service. These assumptions are reasonable, as this operational approach not only leverages off-peak electricity rates but also avoids the complex operations involved in charging mobile chargers during the daytime. Both factors contribute to the feasibility of the operational model we propose. Under these circumstances, let \(v^m\) denote the maximum amount of supply capacity that a fully charged mobile charger can provide within a single service day.
+
+As fixed chargers are deployed by zone, whilst mobile chargers are scheduled on a daily basis, we measure charging demand on a daily basis by zone. Let \(\tilde d_i\) denote the daily stochastic charging demand (kWh/day) for region \(i \in \mathcal I\), and let \(\tilde{\bm d} = (\tilde d_i)_{i \in \mathcal I}\) denote the vector of daily demands across all zones. The spatial distribution of charging demand may vary depending on the date type. Let \(s\in\mathcal S\) denote the date type, where \(\mathcal S=\{\text{working days},\text{weekends},\text{public holidays}\}\). The same dispatch strategy can also be adapted to more refined categories, such as distinguishing workdays with scheduled events from other workdays. Let \((\tilde{\bm d},s)\sim\mathbb P^\star\), where \(\mathbb P^\star\) is an unknown joint distribution defined on \(\mathbb R_+^{|\mathcal I|}\times\mathcal S\).
+
+Operators generate revenue based on the actual amount of electricity charged, with revenue per unit of electricity denoted as \(p\). The cost of installing a fixed charger and purchasing a mobile charger are \(c^f\) and \(c^m\), respectively. To assess the average daily revenue of long-term charging network operation, we convert each investment into a daily equivalent cost based on the expected lifespan of the corresponding equipment, and calculate this on the same time scale as the daily revenue from charging services.
+
+During the long-term planning phase, the operator must determine the number of fixed chargers to be installed in each zone, the total number of mobile chargers to be procured for the entire network, and the number of mobile chargers to be allocated to each area for each date type (including workdays, weekends and holidays) At the start of each day, the operator knows the date type \(s=l\) for that day and, based on this, executes the scheduling plan predefined for type \(l\). The charging demand for that day is then gradually met throughout the day, whilst the total charging demand for each area is not known until the end of the day. We refer to this as a contextual mobile charger dispatch strategy. Once the service has ended, recharge in accordance with the night-time schedules as previously mentioned, and start the following day with a full charge. We compare two operations: "charge-centrally" and "charge-locally" operations. The difference between the two lies in where recharging takes place after the mobile charger service has ended. This difference affects the decisions to be made during the planning stage and the daily costs incurred. In the following two subsections, we will discuss the "charge-centrally" and "charge-locally" models respectively.
+
+\subsection{Charge-centrally Operation}
+
+In ‘charge-centrally’ operation, mobile chargers use depots as distribution centre and recharging stations. Each day, a mobile charger heads from a depot to a designated zone to provide service, and returns to that depot for recharging once the service is complete. Let \(\mathcal{J}\) denote the set of candidate locations for these depots. During the planning phase, the operator decides which depots to open, which depot will serve each zone, and how many mobile chargers to deploy at each open depot. When depot \(j \in \mathcal{J}\) is open, \(x_j = 1\); otherwise, \(x_j = 0\). The cost for building a depot \(j\) are \(f_j\), which is converted into a daily equivalent cost based on the depot’s expected lifespan. When zone \(i\) is assigned to depot \(j\), \(y_{ij}=1\); otherwise, \(y_{ij}=0\). Each zone is assigned to at most one depot. Zones not assigned to any depot are served solely by fixed chargers within that zone. Let \(n_i\) denote the number of fixed chargers installed in zone \(i\), and \(m_j\) denote the number of mobile chargers deployed at open depot \(j\).
+
+On days where the date type is \(s=l\), the operator dispatches mobile chargers after observing the date type and before the day’s demand is realised. The operator dispatches \(z_{ijl}\) mobile chargers from depot \(j\) to zone \(i\), where \(z_{ijl}\) is a non-negative integer. Let \(\bm{z}_l=(z_{ijl})_{i\in\mathcal{I},\,j\in\mathcal{J}}\). Once the date type \(l\) is known, the schedule is settled. As the mobile chargers must return to the depot, the cost of a single round trip is \(t_{ij}=2\gamma\delta_{ij}\), where \(\delta_{ij}\) is the one-way distance from depot \(j\) to zone \(i\), and \(\gamma\) is the transport cost per unit distance. The fixed chargers and the mobile chargers dispatched to that zone combine to form a daily supply capacity of \(v^{f}n_i+v^{m}\sum_{j\in\mathcal{J}}z_{ijl}\).
+
+The daily operating profit before amortised costs can be expressed as:
+\begin{equation}
+\label{eq:central-profit}
+\begin{aligned}
+\pi^C(\bm{n},\bm{z}_l,\tilde{\bm{d}})
+&=
+\sum_{i\in\mathcal{I}}
+p\min\Bigl\{\tilde{d}_i,\,
+v^{f}n_i+v^{m}\sum_{j\in\mathcal{J}}z_{ijl}\Bigr\}
+-
+\sum_{i\in\mathcal{I}}\sum_{j\in\mathcal{J}}t_{ij}z_{ijl}.
+\end{aligned}
+\end{equation}
+
+The daily operating profit is the revenue generated from the actual charging demand served in each zone, deducted by the round-trip costs of all mobile chargers dispatched that day. It is equivalent to:
+\begin{equation}
+\label{eq:central-profit-unmet}
+\begin{aligned}
+\pi^C(\bm{n},\bm{z}_l,\tilde{\bm{d}})
+&=
+\sum_{i\in\mathcal{I}}p\tilde{d}_i
+-
+\sum_{i\in\mathcal{I}}
+p\Bigl(\tilde{d}_i-v^{f}n_i-v^{m}\sum_{j\in\mathcal{J}}z_{ijl}\Bigr)^+
+-
+\sum_{i\in\mathcal{I}}\sum_{j\in\mathcal{J}}t_{ij}z_{ijl}.
+\end{aligned}
+\end{equation}
+
+To ensure that a scheduling of date type \(l\) is feasible, let \(\mathcal{Z}_l(\bm{x},\bm{y},\bm{m})\) denote the dispatch plans \(\bm{z}_l\) that satisfy
+\begin{subequations}
+\label{eq:central-dispatch}
+\begin{align}
+\sum_{i\in\mathcal{I}}z_{ijl} &\le m_j,
+&& \forall j\in\mathcal{J},
+\label{eq:central-dispatch-capacity}\\
+z_{ijl} &\le M y_{ij},
+&& \forall i\in\mathcal{I},\; j\in\mathcal{J},
+\label{eq:central-dispatch-assignment}\\
+\bm{z}_l &\in \mathbb{Z}_+^{|\mathcal{I}|\times|\mathcal{J}|}.
+\label{eq:central-dispatch-domain}
+\end{align}
+\end{subequations}
+Constraint~\eqref{eq:central-dispatch-capacity} requires that the number dispatched from depot \(j\) does not exceed \(m_j\). Constraint~\eqref{eq:central-dispatch-assignment} requires that depot \(j\) dispatches chargers to zone \(i\) only if zone \(i\) is assigned to that depot, where \(M\) is a sufficiently large number. Constraint~\eqref{eq:central-dispatch-domain} requires each dispatch quantity to be a nonnegative integer. For each date type, we select one such schedule. Taken together, these form \(\mathcal{Z}(\bm{x},\bm{y},\bm{m})=\prod_{l\in\mathcal{S}}\mathcal{Z}_l(\bm{x},\bm{y},\bm{m})\).
+
+If the joint distribution \(\mathbb{P}^{\star}\) of \((\tilde{\bm{d}},s)\) is known, the operator determines the locations of depots, the allocation and deployment of mobile chargers, and the number of fixed chargers, in order to maximise the expected profit:
+\begin{align}
+\max_{\bm{x},\bm{y},\bm{m},\bm{n},\bm{z}}\quad
+& -\sum_{j\in\mathcal{J}}f_jx_j
+-c^m\sum_{j\in\mathcal{J}}m_j
+-c^f\sum_{i\in\mathcal{I}}n_i
++\mathbb{E}_{\mathbb{P}^{\star}}\Big[\pi^C(\bm{n},\bm{z}_s,\tilde{\bm{d}})\Big]
+\tag{SP}
+\label{model:sp}\\
+\mathrm{s.t.}\quad
+& y_{ij}\le x_j,
+&& \forall i\in\mathcal{I},\; j\in\mathcal{J},
+\label{eq:central-sp-open}\\
+& \sum_{j\in\mathcal{J}}y_{ij}\le 1,
+&& \forall i\in\mathcal{I},
+\label{eq:central-sp-assignment}\\
+& 0\le m_j\le M_j^m x_j,
+&& \forall j\in\mathcal{J},
+\label{eq:central-sp-mobile}\\
+& 0\le n_i\le \bar{n}_i,
+&& \forall i\in\mathcal{I},
+\label{eq:central-sp-fixed}\\
+& \bm{z}_l\in\mathcal{Z}_l(\bm{x},\bm{y},\bm{m}),
+&& \forall l\in\mathcal{S},
+\label{eq:central-sp-dispatch}\\
+& x_j,\,y_{ij}\in\{0,1\},\ m_j,\,n_i\in\mathbb{Z}_+,
+&& \forall i\in\mathcal{I},\; j\in\mathcal{J}.
+\label{eq:central-sp-domain}
+\end{align}
+
+The objective in \eqref{model:sp} is the expected profit under \(\mathbb{P}^{\star}\) minus the daily costs of opening depots, procuring mobile chargers and installing fixed chargers. Constraint~\eqref{eq:central-sp-open} requires that a zone is assigned to a depot only when that depot is open. Constraint~\eqref{eq:central-sp-assignment} requires that each zone is assigned to at most one depot. Constraint~\eqref{eq:central-sp-mobile} requires that mobile chargers are stationed only at an open depot and that depot \(j\) holds at most \(M_j^m\) of them. Constraint~\eqref{eq:central-sp-fixed} requires that zone \(i\) holds at most \(\bar{n}_i\) fixed chargers. Constraint~\eqref{eq:central-sp-dispatch} requires that the dispatch for each date type lies in \(\mathcal{Z}_l(\bm{x},\bm{y},\bm{m})\). Constraint~\eqref{eq:central-sp-domain} requires that \(x_j\) and \(y_{ij}\) are binary and that \(m_j\) and \(n_i\) are nonnegative integers.
+
+The SP model relies on the idealized assumption that the joint distribution \(\mathbb{P}^{\star }\) of \((\tilde{\bm d}, s)\) is fully known. However, in practice, operators only have limited historical data on charging demand, making it difficult to determine the true joint distribution. This situation is most acute during holidays. Demand during holidays is highly uncertain, and as holidays account for only a small proportion of the year, even with a long period of observation, the number of demand samples from holidays remains far fewer than those from workdays and weekends. To address this challenge, we employ a distributionally robust optimization (DRO) method, which aims to maximize the worst-case expected profit. Specifically, we draw on the framework proposed by Zhang et al. (2026). We first use historical demand samples to estimate the support of demand and then construct an ambiguity set around the conditional empirical distribution within that support.
+
+We organise historical demand data on a daily basis. Let \(\{\hat{\bm d}^t\}_{t=1}^N\) denote a sample of historical demand data covering \(N\) days, where \(\hat{\bm d}^t\) contains the charging demand for all zones on day \(t\). We assume that the demand vectors for different dates are mutually independent. The demand for each zone on the same day is retained within the same vector in order to characterise their joint variation. Let the date type on day \(t\) be denoted by \(s_t\). We group those days by date type and estimate the probability of type \(l\) by its share of the sample:
+\begin{equation}
+\label{eq:central-date-types}
+\mathcal T_l:=\{t\in\{1,\dots,N\}: s_t = l\},\qquad
+N_l := |\mathcal T_l|,\qquad
+q_l := N_l/N.
+\end{equation}
+
+Following Zhang et al., we use a Mahalanobis ellipsoid to estimate the demand support. This method utilises a sample covariance matrix to characterise the common correlation in daily charging demand across different zones, and uses this to determine the shape and orientation of the ellipsoid. Specifically, we combine all \(N\) demand vectors to estimate a common ellipsoidal support for each date type. Combining the samples provides more observations for estimating this overall spatial correlation structure. Additionally, date-specific estimation is particularly constrained on holidays. The rank of the sample covariance matrix derived from \(N_l\) observations is at most \(N_l-1\). Consequently, when the number of holiday samples falls short of the number of zones, the separately estimated covariance matrix is inevitably singular. The pooled sample mean \(\hat{\bm\mu}\) and sample covariance matrix \(\hat\Sigma\) are calculated as follows:
+\begin{equation}
+\hat{\bm\mu}=\frac1N\sum_{t=1}^N\hat{\bm d}^t,\qquad
+\hat\Sigma=\frac1{N-1}\sum_{t=1}^N(\hat{\bm d}^t-\hat{\bm\mu})(\hat{\bm d}^t-\hat{\bm\mu})^\top.
+\label{eq:pooled-moments}
+\end{equation}
+
+We calibrate the ellipsoid radius \(r\) using the two-stage bootstrap quantile method described by Zhang et al. In each bootstrap replicate, \(N\) demand vectors are drawn with replacement from the original sample of \(N\) historical demand vectors. The mean and covariance are estimated from the resampled vectors, and the squared Mahalanobis distance from each resampled vector to the replicate mean is computed using the replicate covariance. The \((1-\gamma_N)\)-quantile of these distances gives \(r_b^2\) for replicate \(b\). After \(B\) replicates, the \((1-\hat\gamma)\)-quantile of \(\{r_b^2\}_{b=1}^B\) is used as \(r^2\). The final ellipsoid uses the mean and covariance estimated from the original sample, with \(\tilde\Sigma\) equal to the previously defined \(\hat\Sigma\):
+\begin{equation}
+\mathcal E:=\Big\{\tilde{\bm d}\in\mathbb R^{|\mathcal I|}:
+(\tilde{\bm d}-\hat{\bm\mu})^\top\tilde\Sigma^{-1}(\tilde{\bm d}-\hat{\bm\mu})\le r^2\Big\}.
+\label{eq:ellipsoid}
+\end{equation}
+In our numerical experiments, we set \(B=1000\), \(\gamma_N=0.05\), and \(\hat\gamma=0.10\), and compute the quantiles at both stages by linear interpolation.
+
+The charging demand must be non-negative. Therefore, we define the support as the intersection of the ellipsoid and the non-negative quadrant:
+\begin{equation}
+\Omega:=\mathcal E\cap\mathbb R_+^{|\mathcal I|}.
+\label{eq:support}
+\end{equation}
+
+Following Zhang et al., we construct an empirical distribution using samples that fall within the estimated support. In our setting, this step is performed separately for each date type. For date type \(l\), we retain the dates in \(\mathcal T_l\) whose demand vectors lie in \(\Omega\) and assign equal weight to the retained samples:
+\begin{equation}
+\label{eq:conditional-empirical}
+\begin{aligned}
+\mathcal T_{l,\Omega}&:=\{t\in\mathcal T_l:\hat{\bm d}^t\in\Omega\},\qquad
+N_{l,\Omega}:=|\mathcal T_{l,\Omega}|,\\
+\hat{\mathbb P}_{l,\Omega}&:=\frac{1}{N_{l,\Omega}}\sum_{t\in\mathcal T_{l,\Omega}}\delta_{\hat{\bm d}^t}.
+\end{aligned}
+\end{equation}
+Here, \(\delta_{\bm d}\) denotes the Dirac measure at the demand vector \(\bm d\). We assume that at least one sample for each date type lies within the estimated support, so \(N_{l,\Omega}\geq 1\) for all \(l\).
+
+We adopt the method proposed by Zhang et al. (2026, Appendix C) to construct \(\infty\)-Wasserstein balls on the estimated support and apply it separately to each date type. Because both demand patterns and dispatch plans vary by date type, it is natural to construct a separate Wasserstein ball for each type. For date type \(l\), the ambiguity set is centred at \(\hat{\mathbb P}_{l,\Omega}\) and has radius \(\epsilon_l\ge 0\):
+\begin{equation}
+\mathcal A_l=\Big\{\mathbb P_l\in\mathcal P(\Omega):W_\infty(\mathbb P_l,\hat{\mathbb P}_{l,\Omega})\le\epsilon_l\Big\}.
+\label{eq:wasserstein-ball}
+\end{equation}
+Here, \(\mathcal P(\Omega)\) is the set of probability distributions supported on \(\Omega\), and \(\mathbb P_l\) is a candidate distribution of demand conditional on \(s=l\). The distance uses the \(\ell_\infty\) ground metric:
+\begin{equation}
+\label{eq:central-wasserstein-distance}
+W_\infty(\mathbb P_l,\hat{\mathbb P}_{l,\Omega})
+=\inf_{\Pi}\ \Pi\text{-}\operatorname*{ess\,sup}\|\tilde{\bm d}-\bm d'\|_\infty,
+\end{equation}
+where the infimum is over all joint distributions \(\Pi\) with marginals \(\mathbb P_l\) and \(\hat{\mathbb P}_{l,\Omega}\). Under this construction, the probability mass associated with each retained historical demand vector can be redistributed to demand vectors within \(\Omega\), and each transfer changes daily demand in any given zone by at most \(\epsilon_l\) kWh.
+
+With the \(\ell_\infty\) ground metric, each historical sample has a box-shaped neighbourhood. Its intersection with the Mahalanobis ellipsoid can be represented by linear and second-order cone constraints (Zhang et al., 2026, Appendices F and M). Given a network configuration and a dispatch plan for date type \(l\), we find the lowest operating profit within each retained sample's neighbourhood, restricted to the estimated support. The average of these minima gives the worst-case expected operating profit for that date type. When \(\epsilon_l=0\), we simply average the operating profits at the retained samples. For each zone, we calculate the sample standard deviation of daily demand using the retained days of type \(l\). We take the median of these standard deviations across zones as \(\epsilon_l\).
+
+We combine the date-specific ambiguity sets into a joint ambiguity set \(\mathcal A\) for demand and date type. We fix the probability of date type \(l\) at \(q_l\), calculated using all training days, including those whose demand vectors lie outside \(\Omega\). Conditional on date type \(l\), the demand distribution can be any distribution in \(\mathcal A_l\):
+\begin{equation}
+\label{eq:ambiguity-set}
+\mathcal A=\Big\{\mathbb P\in\mathcal P(\Omega\times\mathcal S):\ 
+\mathbb P(s=l)=q_l,\ \ 
+\mathbb P_{\tilde{\bm d}\mid s=l}\in\mathcal A_l,\ \ \forall l\in\mathcal S\Big\},
+\end{equation}
+where \(\mathcal P(\Omega\times\mathcal S)\) is the set of probability distributions on \(\Omega\times\mathcal S\). Now we can replace the expected operating profit in \((\mathrm{SP})\) with its worst-case value over \(\mathcal A\):
+\begin{equation}
+\tag{DRO}
+\label{model:dro}
+\begin{aligned}
+\max_{\bm x,\bm y,\bm m,\bm n,\bm z}\quad
+& -\sum_{j\in\mathcal J}f_jx_j-c^m\sum_{j\in\mathcal J}m_j-c^f\sum_{i\in\mathcal I}n_i
++\inf_{\mathbb P\in\mathcal A}\mathbb E_{\mathbb P}\Big[\pi^C(\bm n,\bm z_s,\tilde{\bm d})\Big]\\
+\mathrm{s.t.}\quad
+& \eqref{eq:central-sp-open}\text{--}\eqref{eq:central-sp-domain}.
+\end{aligned}
+\end{equation}
+For a given network configuration and set of dispatch plans, we evaluate each plan under the demand distribution for its date type and weight the resulting expected operating profit by \(q_l\). The objective subtracts the investment costs of fixed chargers, mobile chargers, and hubs from the lowest expected operating profit over \(\mathcal A\). The decision variables and constraints are \eqref{eq:central-sp-open}--\eqref{eq:central-sp-domain}. When \(\epsilon_l=0\) for all \(l\), the model reduces to a weighted sample average approximation. The \(N_{l,\Omega}\) retained samples of date type \(l\) share the weight \(q_l\) equally, so each receives weight \(q_l/N_{l,\Omega}\).
+
+\subsection{Charge-locally operation}
+
+This section omits the modelling details that are identical to those in the ‘charge-centrally’ operation. In ‘charge-locally’ operation, after a mobile charger has completed its daily service, it is replenished using a third-party public charger within the zone where it was deployed that day. The operator must decide: how many fixed chargers \(n_i\) to install in each zone \(i\in\mathcal I\), and how many mobile chargers \(m\) to procure for the entire network. When the date type \(l\) is known but the demand for that day has not yet been realised, the operator dispatches \(z_{il}\) mobile chargers to zone \(i\) in accordance with the deployment plan for that date type. As the ‘charge-locally’ operation has no depots in which to park idle mobile chargers, the operator dispatches all \(m\) mobile chargers to the zones for each date type. Constraint~\eqref{eq:local-all-deployed} requires \(\sum_{i\in\mathcal I}z_{il}=m\) for every \(l\in\mathcal S\).
+
+Within each zone, fixed chargers are prioritised to meet charging demand. Only when the demand in zone \(i\) exceeds the daily supply capacity \(v^f n_i\) of the fixed chargers do mobile chargers serve the remaining demand. Consequently, the charging demand met by mobile chargers is \(\min\{(\tilde d_i-v^{f}n_i)^+,\,v^{m}z_{il}\}\). And in this operation, mobile chargers replenish their energy using public charging facilities, which charge a service fee in addition to the electricity cost. In the ‘charge-centrally’ operation, the operator is not required to pay this service fee. Consequently, in the ‘charge-locally’ operation, the operator must pay a recharging service fee based on the actual amount of electricity supplied by the mobile chargers to users, at a rate of \(g\) per kilowatt-hour, where \(0 \le g \le p\); this represents the additional charging costs incurred by ‘charge-locally’ compared to ‘charge-centrally’. Before deducting cross-regional transfer costs, the daily operating profit is equal to the revenue generated from the actual electricity supplied by both types of charging points, minus the service fee incurred by the mobile chargers for on-site recharging. Therefore, the daily operating profit is
+\begin{equation}
+\label{eq:local-profit}
+\pi^L(\bm n,\bm z_l,\tilde{\bm d})
+=\sum_{i\in\mathcal I}\Big[
+p\big(\tilde d_i-(\tilde d_i-v^{f}n_i-v^{m}z_{il})^+\big)
+-g\min\{(\tilde d_i-v^{f}n_i)^+,\,v^{m}z_{il}\}
+\Big].
+\end{equation}
+Equivalently, it can be expressed as:
+\begin{equation}
+\label{eq:local-profit-compact}
+\pi^L(\bm n,\bm z_l,\tilde{\bm d})
+=\sum_{i\in\mathcal I}\Big[
+p\tilde d_i
+-g(\tilde d_i-v^{f}n_i)^+
+-(p-g)(\tilde d_i-v^{f}n_i-v^{m}z_{il})^+
+\Big].
+\end{equation}
+
+After completing the day’s services and local recharging, the operator relocates the mobile chargers in accordance with the deployment plan for the following day. If the date type for two consecutive days changes from \(k\) to \(l\), and \(k \ne l\), then \(w_{ii'kl} \in \mathbb{Z}_+\) denotes the number of mobile chargers allocated from zone \(i\) to zone \(i'\). Here, \(i' = i\) indicates that mobile charger remains in its original zone. If \(k = l\), the deployments for the two days are identical, and the mobile charger remains in its original zone. The operator generates the relocation plan based on the deployments \(\bm z_k\) and \(\bm z_l\) for the two days.  The cost of relocating a mobile charger from zone \(i\) to zone \(i'\) is calculated based on the one-way distance \(\delta_{ii'}\), with a unit distance cost of \(\gamma\). Let \(q_{kl}\) denote the joint probability that the previous day was of date type \(k\) and the following day is of date type \(l\). We estimate \(q_{kl}\) using the frequency with which this transfer occurs on adjacent days during the training period. By weighting the relocation costs for different date types according to \(q_{kl}\), we obtain the long-term average daily relocation cost
+\begin{equation}
+\label{eq:local-reposition-cost}
+\sum_{k\in\mathcal S}\sum_{l\in\mathcal S,\,l\ne k}
+q_{kl}\sum_{i\in\mathcal I}\sum_{i'\in\mathcal I}
+\gamma\delta_{ii'}w_{ii'kl}.
+\end{equation}
+
+If the true joint distribution \(\mathbb P^\star\) of charging demand and date type is known, the operator’s objective is to maximise the expected daily net profit:
+\begin{align}
+\max_{\bm n,m,\bm z,\bm w}\quad
+&-c^f\sum_{i\in I}n_i
+-c^m m
++\mathbb E_{\mathbb P^{\star}}\Big[\pi^L(\bm n,\bm z_s,\tilde{\bm{d}})\Big]
+-\sum_{k\in\mathcal S}\sum_{l\in\mathcal S,\,l\ne k}
+q_{kl}\sum_{i\in\mathcal I}\sum_{i'\in\mathcal I}\gamma\delta_{ii'}w_{ii'kl}
+\tag{SP-L}
+\label{model:local-X}\\
+\mathrm{s.t.}\quad
+&\sum_{i\in\mathcal I}z_{il}=m,
+&&\forall l\in\mathcal S,
+\label{eq:local-all-deployed}\\
+&\sum_{i'\in\mathcal I}w_{ii'kl}=z_{ik},
+&&\forall i\in\mathcal I,\ k\ne l,
+\label{eq:local-flow-out}\\
+&\sum_{i\in\mathcal I}w_{ii'kl}=z_{i'l},
+&&\forall i'\in\mathcal I,\ k\ne l,
+\label{eq:local-flow-in}\\
+&0\le n_i\le\bar n_i,
+&&\forall i\in\mathcal I,
+\label{eq:local-fixed}\\
+&0\le m\le\bar m,
+\label{eq:local-fleet}\\
+&n_i,\,m,\,z_{il},\,w_{ii'kl}\in\mathbb Z_+.
+\label{eq:local-domain}
+\end{align}
+The first two terms of the objective in \eqref{model:local-X} deduct the equivalent daily installation cost of fixed chargers and the equivalent daily procurement cost of mobile chargers, respectively. The third term calculates the expected value of charging demand and date type to derive the daily operating profit. The final term deducts the long-term average daily deployment cost, which is independent of the actual charging demand incurred.
+
+Constraint~\eqref{eq:local-all-deployed} requires the operator to deploy all \(m\) mobile chargers across the zones for each date type. Constraints~\eqref{eq:local-flow-out} and \eqref{eq:local-flow-in} impose flow balance at each origin and destination zone. For each transition from date type \(k\) to date type \(l\), constraint~\eqref{eq:local-flow-out} requires the number of chargers assigned from zone \(i\) to equal its deployment \(z_{ik}\) under date type \(k\). Constraint~\eqref{eq:local-flow-in} requires the number assigned to zone \(i'\) to equal its deployment \(z_{i'l}\) under date type \(l\). Summing over all origin zones or all destination zones gives a total of \(m\) chargers on each side, including those that stay in the same zone. Constraint~\eqref{eq:local-fixed} caps the number of fixed chargers in zone \(i\) at \(\bar n_i\), and constraint~\eqref{eq:local-fleet} caps the total mobile fleet size at \(\bar m\). Constraint~\eqref{eq:local-domain} requires all decision variables to be nonnegative integers.
+
+Similarly, we formulate a DRO model for the “charge-locally” operation using the same ambiguity set \(\mathcal A\) as in the charge-centrally operation. The model retains the decision variables and constraints \eqref{eq:local-all-deployed}--\eqref{eq:local-domain} of \eqref{model:local-X} and replaces the expected daily operating profit with its worst-case expectation over \(\mathcal A\). Then we obtain the following formulation：
+\begin{equation}
+\tag{DRO-L}
+\label{model:dro-local}
+\begin{aligned}
+\max_{\bm n,m,\bm z,\bm w}\quad
+&-c^f\sum_{i\in I}n_i
+-c^m m
++\inf_{\mathbb{P}\in\mathcal{A}}
+\mathbb E_{\mathbb{P}}\Big[\pi^L(\bm n,\bm z_s,\tilde{\bm{d}})\Big]\\
+&\quad-\sum_{k\in\mathcal S}\sum_{l\in\mathcal S,\,l\ne k}
+q_{kl}\sum_{i\in\mathcal I}\sum_{i'\in\mathcal I}\gamma\delta_{ii'}w_{ii'kl}.
+\end{aligned}
+\end{equation}

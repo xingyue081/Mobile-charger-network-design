@@ -1,0 +1,186 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8]{ctex}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{ifthen}
+\usepackage{nomencl}
+\makenomenclature
+\usepackage{appendix}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{longtable,booktabs,array}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\newtheorem{example}{例}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+
+
+% ==========================================
+% 符号规范
+% ==========================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+
+\DeclareMathOperator*{\minimize}{min}
+\DeclareMathOperator*{\maximize}{max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\newcommand{\st}{\text{s.t. }}
+\newcommand{\trans}{^{\top}}
+
+\renewcommand{\nomname}{符号}
+\renewcommand{\nomgroup}[1]{%
+  \ifthenelse{\equal{#1}{A}}{\item[\textbf{集合与下标}]}{}%
+  \ifthenelse{\equal{#1}{B}}{\item[\textbf{需求、样本与分布}]}{}%
+  \ifthenelse{\equal{#1}{C}}{\item[\textbf{成本、容量与其他参数}]}{}%
+  \ifthenelse{\equal{#1}{D}}{\item[\textbf{Charge-centrally}]}{}%
+  \ifthenelse{\equal{#1}{E}}{\item[\textbf{Charge-locally}]}{}%
+  \ifthenelse{\equal{#1}{F}}{\item[\textbf{重构}]}{}%
+}
+
+\nomenclature[A01]{$I$}{zones 的集合}
+\nomenclature[A02]{$i,i'$}{zone。$i'$ 用于 zone 之间的 reposition}
+\nomenclature[A03]{$J$}{mobile charging hubs 的 candidate locations 集合}
+\nomenclature[A04]{$j$}{hub}
+\nomenclature[A05]{$S$}{date type 的集合，$\{\text{workday},\text{weekend},\text{holiday}\}$}
+\nomenclature[A06]{$s$}{date type，可观测的 covariate}
+\nomenclature[A07]{$l$}{已经实现的 date type}
+\nomenclature[A08]{$k$}{前一天的 date type}
+\nomenclature[A09]{$t$}{历史日，$t=1,\ldots,N$}
+\nomenclature[A10]{$s_t$}{第 $t$ 天的 date type}
+\nomenclature[A11]{$\mathcal{T}_l$}{date type 为 $l$ 的历史日，$\{t:s_t=l\}$}
+\nomenclature[A12]{$\mathcal{T}_{l,\Omega}$}{$\mathcal{T}_l$ 中需求落在 support $\Omega$ 内的历史日}
+\nomenclature[A13]{$N$}{历史日数}
+\nomenclature[A14]{$N_l$}{$\lvert\mathcal{T}_l\rvert$。计入落在 $\Omega$ 之外的日子}
+\nomenclature[A15]{$N_{l,\Omega}$}{$\lvert\mathcal{T}_{l,\Omega}\rvert$}
+\nomenclature[A16]{$n$}{将 $\mathcal{T}_{l,\Omega}$ 重新编号后的样本序号，$n=1,\ldots,N_{l,\Omega}$。与 fixed chargers 数量 $n_i$ 不是同一个符号}
+\nomenclature[A17]{$\Z_+$}{非负整数}
+\nomenclature[A18]{$\R,\R_+$}{实数、非负实数}
+\nomenclature[A19]{$(\cdot)^+$}{正部，$\max\{\cdot,0\}$}
+
+\nomenclature[B01]{$\tilde{d}_i$}{zone $i$ 的随机日充电需求，单位 kWh/day}
+\nomenclature[B02]{$\tilde{\bm{d}}$}{充电需求向量，$(\tilde{d}_i)_{i\in\mathcal{I}}$}
+\nomenclature[B03]{$\mathbb{P}$}{$(\tilde{\bm{d}},s)$ 的联合分布}
+\nomenclature[B04]{$q_l$}{date type $l$ 的概率，取训练样本频率 $N_l/N$。$q_k=\mathbb{P}(s=k)$}
+\nomenclature[B05]{$P_{kl}$}{前一天为 date type $k$ 时，当天为 date type $l$ 的条件概率}
+\nomenclature[B06]{$p_{kl}$}{前一天为 $k$、当天为 $l$ 的联合概率，$p_{kl}=q_k P_{kl}$}
+\nomenclature[B07]{$\hat{\bm{d}}_t$}{第 $t$ 天的历史需求向量}
+\nomenclature[B08]{$\hat{\bm{d}}_{l,n}$}{$\mathcal{T}_{l,\Omega}$ 重新编号后的第 $n$ 个样本}
+\nomenclature[B09]{$\hat{d}_{l,n,i}$}{$\hat{\bm{d}}_{l,n}$ 在 zone $i$ 上的分量}
+\nomenclature[B10]{$\hat{\bm{\mu}}$}{全部历史需求的样本均值}
+\nomenclature[B11]{$\hat{\Sigma}$}{全部历史需求的样本协方差，假定正定}
+\nomenclature[B12]{$r$}{Mahalanobis 椭球的半径，按 Zhang 等的 bootstrap 分位数估计}
+\nomenclature[B14]{$\Omega$}{Mahalanobis-distance-based estimatedsupport}
+\nomenclature[B15]{$\hat{\mathbb{P}}_{l,\Omega}$}{date type $l$ 在 $\Omega$ 内样本上的经验分布}
+\nomenclature[B16]{$\delta$}{Dirac 测度}
+\nomenclature[B17]{$\epsilon_l$}{date type $l$ 的 Wasserstein 半径，$\epsilon_l\ge 0$}
+\nomenclature[B18]{$W_\infty$}{type-$\infty$ Wasserstein 距离，ground distance 为 $\lVert\cdot\rVert_\infty$}
+\nomenclature[B19]{$\mathcal{P}(\cdot)$}{指定支撑上的概率分布集合}
+\nomenclature[B20]{$\mathcal{A}_l$}{date type $l$ 的 ambiguity set，以 $\hat{\mathbb{P}}_{l,\Omega}$ 为中心的 $W_\infty$ 球}
+\nomenclature[B21]{$Q,Q_l,Q_{ln}$}{$\mathcal{A}_l$ 中的分布；$Q_{ln}$ 是按第 $n$ 个样本拆开后、支撑在 $\Lambda_l^n$ 上的分布}
+\nomenclature[B22]{$\mathcal{A}$}{联合 ambiguity set。$P(s=l)=q_l$，且 $P_{\tilde{\bm{d}}\mid s=l}\in\mathcal{A}_l$}
+\nomenclature[B23]{$P_{\tilde{\bm{d}}\mid s=l}$}{给定 $s=l$ 时 $\tilde{\bm{d}}$ 的条件分布}
+
+\nomenclature[C01]{$c^f$}{一台 fixed charger 的安装成本，已换算为日成本}
+\nomenclature[C02]{$c^m$}{一台 mobile charger 的采购成本，已换算为日成本}
+\nomenclature[C03]{$v^f$}{一台 fixed charger 的日服务容量，单位 kWh}
+\nomenclature[C04]{$v^m$}{一台 mobile charger 的日服务容量，单位 kWh}
+\nomenclature[C05]{$p$}{满足 1 kWh 充电需求的收入}
+\nomenclature[C06]{$b$}{1 kWh unmet demand 的惩罚}
+\nomenclature[C07]{$f_j$}{开设 hub $j$ 的 fixed cost}
+\nomenclature[C08]{$y$}{单位距离运输成本系数}
+\nomenclature[C09]{$D_{ij}$}{hub $j$ 与 zone $i$ 之间的距离}
+\nomenclature[C10]{$t_{ij}$}{一台 mobile charger 从 hub $j$ 到 zone $i$ 的往返运输成本，$t_{ij}=2y D_{ij}$}
+\nomenclature[C11]{$M$}{调度关联约束 $z_{ijl}\le M y_{ij}$ 中的常数}
+\nomenclature[C12]{$M_j^m$}{hub $j$ 可容纳的 mobile chargers 数量上界}
+\nomenclature[C13]{$\bar n_i$}{zone $i$ 可安装的 fixed chargers 数量上界}
+\nomenclature[C14]{$g$}{就地补能向第三方公共充电桩支付的单位充电服务费，对 $(\tilde{d}_i-v^f n_i)^+$ 收取}
+\nomenclature[C15]{$D_{ii'}$}{zone $i$ 与 zone $i'$ 之间的单程距离}
+\nomenclature[C16]{$\bar m$}{charge-locally 的车队规模上界}
+
+\nomenclature[D01]{$x_j$}{是否开设 hub $j$。开设为 1，否则为 0}
+\nomenclature[D02]{$y_{ij}$}{zone $i$ 是否指派给 hub $j$。指派为 1，否则为 0}
+\nomenclature[D03]{$m_j$}{部署在 hub $j$ 的 mobile chargers 数量}
+\nomenclature[D04]{$n_i$}{安装在 zone $i$ 的 fixed chargers 数量}
+\nomenclature[D05]{$\bm{x},\bm{y},\bm{m},\bm{n}$}{上述决策的向量}
+\nomenclature[D06]{$z_{ijl}$}{date type $l$ 下从 hub $j$ 调度到 zone $i$ 的 mobile chargers 数量}
+\nomenclature[D07]{$\bm{z}_l$}{$(z_{ijl})_{i\in\mathcal{I},j\in J}$。若 $s=l$，则 $\bm{z}(s)=\bm{z}_l$}
+\nomenclature[D08]{$\bm{z}$}{各 date type 的调度决策}
+\nomenclature[D09]{$\pi^C(\bm{n},\bm{z}_l,\tilde{\bm{d}})$}{charge-centrally 在 date type $l$ 与需求 $\tilde{\bm{d}}$ 下的日运营利润。$s$ 随机时写作 $\pi(\bm{n},\bm{z}_s,\tilde{\bm{d}})$}
+\nomenclature[D10]{$\mathcal{Z}_l(\bm{x},\bm{y},\bm{m})$}{date type $l$ 的可行调度集}
+\nomenclature[D11]{$\mathcal{Z}(\bm{x},\bm{y},\bm{m})$}{整个 contextual dispatch policy 的可行集，即各 $\mathcal{Z}_l$ 的乘积}
+
+\nomenclature[E01]{$m$}{mobile chargers 总数}
+\nomenclature[E02]{$z_{il}$}{date type $l$ 下部署到 zone $i$ 的 mobile chargers 数量}
+\nomenclature[E03]{$w_{ii'kl}$}{date type 从 $k$ 转为 $l$ 时，从 zone $i$ 到 zone $i'$ 的 reposition 数量}
+\nomenclature[E04]{$\bm{w}$}{全部 reposition 流量}
+\nomenclature[E05]{$\pi^L(\bm{n},\bm{z}_l,\tilde{\bm{d}})$}{charge-locally 的日运营利润}
+\nomenclature[E06]{$R(\bm{w})$}{长期日均 repositioning cost}
+
+\nomenclature[F01]{$\bm{S}$}{协方差因子，$\hat\Sigma=\bm{S}\bm{S}\trans$。与 date type 集合 $S$ 不同}
+\nomenclature[F02]{$\bm{u}$}{椭球的因子坐标，$\lVert\bm{u}\rVert_2\le r$}
+\nomenclature[F03]{$\Lambda_l^n$}{第 $n$ 个 support 内样本的局部需求集合，$\{\tilde{\bm{d}}\in\Omega:\lVert\tilde{\bm{d}}-\hat{\bm{d}}_{l,n}\rVert_\infty\le\epsilon_l\}$}
+\nomenclature[F04]{$L_{lni},U_{lni}$}{该局部集合在 zone $i$ 上的下界与上界。下界截断为非负}
+\nomenclature[F05]{$\underline{\bm{d}}_{ln},\overline{\bm{d}}_{ln}$}{由 $L_{lni}$、$U_{lni}$ 组成的下界向量与上界向量}
+\nomenclature[F06]{$\mathcal{B}_{ln}$}{盒子 $[\underline{\bm{d}}_{ln},\overline{\bm{d}}_{ln}]$}
+\nomenclature[F07]{$\bm{1}$}{全 $1$ 向量}
+\nomenclature[F08]{$\mathcal{K}$}{$\{0,1\}^{\lvert\mathcal{I}\rvert}$，每个 zone 选择两段利润中的一段}
+\nomenclature[F09]{$\bm{a},a_i$}{$\mathcal{K}$ 中的一个向量及其 zone $i$ 上的分量}
+\nomenclature[F10]{$\bm{g}_{\bm{a}}$}{$(p+b)\bm{a}-p\bm{1}$}
+\nomenclature[F11]{$\phi_{\bm{a},l}$}{日运营利润的第 $\bm{a}$ 片仿射函数}
+\nomenclature[F12]{$h_{ln\bm{a}}$}{$\bm{g}_{\bm{a}}\trans\tilde{\bm{d}}$ 在 $\Lambda_l^n$ 上的上确界}
+\nomenclature[F13]{$\bm{c}_{ln},\bm{\Delta}_{ln}$}{盒子 $\mathcal{B}_{ln}$ 的中心与半宽}
+\nomenclature[F14]{$\sigma_{\mathcal{B}_{ln}},\sigma_{\mathcal{E}}$}{盒子与椭球的支撑函数}
+\nomenclature[F15]{$\widetilde{\bm{\zeta}},\widehat{\bm{\zeta}}$}{把 $\bm{g}_{\bm{a}}$ 拆到盒子与椭球上的两个对偶向量}
+\nomenclature[F16]{$\overline{\bm{\zeta}}$}{$\lvert\widetilde{\bm{\zeta}}\rvert$ 的线性 epigraph 变量}
+\nomenclature[F17]{$\theta$}{$\lVert\bm{S}\trans\widehat{\bm{\zeta}}\rVert_2$ 的 epigraph 变量}
+\nomenclature[F18]{$\widetilde{\bm{\zeta}}_{ln\bm{a}},\widehat{\bm{\zeta}}_{ln\bm{a}},\overline{\bm{\zeta}}_{ln\bm{a}},\theta_{ln\bm{a}}$}{上述变量按 $(l,n,\bm{a})$ 放入混合整数二阶锥规划后的副本}
+\nomenclature[F19]{$\bm{d}^0$}{$\operatorname{ri}(\mathcal{E})\cap\operatorname{ri}(\mathcal{B}_{ln})$ 中的一个正向量}
+\nomenclature[F20]{$\eta_{ln}$}{样本 $(l,n)$ 上的最坏运营利润}
+\nomenclature[F21]{$\bm{\eta}$}{全部 $\eta_{ln}$}
+
+
+\geometry{margin=2.5cm}
+
+\title{EV Charging Network Design with Contextual Mobile Charger Dispatch}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Urban public charging networks increasingly face demand peaks that shift across zones and date types, making purely fixed infrastructure costly and inflexible. This paper studies how an operator should jointly decide fixed charger installation, mobile charging hub locations, mobile charger deployment, and date-type-contingent dispatch under uncertain charging demand. We develop an distributionally robust optimization framework that treats date type as an observable covariate, constructs event-wise ambiguity sets for workdays, weekends, and holidays, and allows mobile charger dispatch to adjust after the date type is observed. Simulation experiments and a Shenzhen UrbanEV case study show that this policy becomes more valuable as date-type-driven spatial heterogeneity increases, reduces fixed-charger overinvestment, and maintains a comparable service level. The findings suggest that mobile chargers should be planned as shared flexible capacity in long-term charging infrastructure systems, rather than used only as emergency resources for occasional demand surges.
+\end{abstract}
+
+\noindent\textbf{Keywords:} electric vehicle, charging network, distributionally robust optimization, covariate information
+
+% \printnomenclature[5.6cm]
+
+\input{sections/sec_introduction}
+\input{sections/sec_literature}
+\input{sections/sec_model}
+\input{sections/sec_solution}
+\input{sections/sec_numerical}
+\input{sections/sec_conclusion}
+\input{sections/sec_supplement}
+
+\bibliographystyle{plainnat}
+\bibliography{ref}
+
+\end{document}
